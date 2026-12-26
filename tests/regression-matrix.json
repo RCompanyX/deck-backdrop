@@ -1,0 +1,61 @@
+{
+  "scenes": {
+    "home": "Open Home and leave focus on a game cover; let it settle.",
+    "home-header": "From Home use the controller to focus the search field in the top bar. Leave it focused.",
+    "details": "Open game details at the top, with a primary Play or Install button visible.",
+    "details-play": "Open an installed game's details at the top, with Play visible.",
+    "details-install": "Open an uninstalled game's details at the top, with Install visible.",
+    "launch": "Start a game when the runner is armed.",
+    "launch-logo": "Start a game with a logo when the runner is armed. Leave the game running for the next in-game checks.",
+    "launch-no-logo": "Start a game known to have no logo when the runner is armed.",
+    "launch-loading": "Reproduce Steam's generic loading screen when the runner is armed.",
+    "launch-shaders": "Start a game with shader processing and a skip action when the runner is armed.",
+    "steam": "Open the Steam menu and let it settle.",
+    "steam-running": "In a running game, open Steam and the running-game controller layout preview.",
+    "quick": "Open Quick Access on Performance, scroll to the end and let it settle.",
+    "quick-keyboard": "Open Quick Access in a state with the on-screen keyboard open and keep both visible.",
+    "shared": "Open a Steam screen with the shared controller-hint footer.",
+    "library": "Open Library in a view with the shared controller-hint footer.",
+    "store": "Open Store in a view with the shared controller-hint footer.",
+    "downloads": "Open Downloads in a view with the shared controller-hint footer.",
+    "settings": "Open Settings in a view with the shared controller-hint footer.",
+    "dialog": "Open a dialog that uses the shared controller-hint footer.",
+    "volume": "Press Vol + or Vol − when the runner is armed. For the zero case, start at one step above zero and press Vol −."
+  },
+  "profiles": {
+    "native": "Disable this theme in CSS Loader and reload. Keep the rest of the comparison setup consistent.",
+    "defaults": "Enable the test theme, use every default from theme.json and reload CSS Loader.",
+    "original": "Keep the defaults except set both Play color options and Volume indicator to Original, then reload CSS Loader.",
+    "custom": "Use Top background position, full-screen background Off, Hide bottom bar On, 40% action transparency, and all eight header hides On. Set Play and Install backgrounds to #d42b63 and text/icon to #f7e394 in Custom. Set Minimal volume color to #d42b63, then reload CSS Loader."
+  },
+  "smoke": [
+    ["defaults", "home", "details-play", "quick", "steam", "launch-logo", "volume"],
+    ["custom", "home", "quick"]
+  ],
+  "full": [
+    ["native", "home", "details-play", "steam", "quick", "launch-logo", "volume"],
+    ["defaults", "home", "details-play", "details-install", "steam", "quick", "volume", "library", "store", "downloads", "settings", "dialog"],
+    ["original", "details-play", "volume"],
+    ["custom", "home", "home-header", "details-play", "details-install", "quick", "quick-keyboard", "launch-logo", "steam-running", "launch-no-logo", "launch-loading", "launch-shaders", "volume", "volume:zero", "library", "store", "downloads", "settings", "dialog", "home:reduced", "launch-logo:reduced", "volume:reduced"]
+  ],
+  "manual": {
+    "smoke": [
+      ["controller-route", "Controller: Home → game details → Quick Access → back, plus Steam menu. Focus stays visible, Back works and the last menu item remains reachable."],
+      ["launch-cancel", "With the controller, launch a game with a logo and cancel while Steam permits it. The logo, bars and actions appear and return as documented, with no clipping or stuck focus."],
+      ["volume-buttons", "Physical volume buttons show the expected indicator; the fill grows and shrinks, and the popup dismisses."],
+      ["reload-settings", "CSS Loader shows the expected options. Verify the default and custom settings used in this run remain selected after a reload; verify the appearance follows the saved choices."],
+      ["restore", "Restore the original test-theme enabled state and settings after the run."]
+    ],
+    "full": [
+      ["native-route", "With the theme disabled, check Home → details → Quick Access → back and Steam menu. Compare focus, cropping, and any stutter with the enabled theme."],
+      ["home-artwork", "Controller: change covers, go Down to the Home panel and Up to return. Check wide/narrow cards, long titles, missing artwork and play time. Check all five background positions and both full-screen and footer states through CSS Loader."],
+      ["header-settings", "In CSS Loader toggle each of the eight header options Off → On → Off, verifying the affected control and its neighbors. Make recent chats and active voice chat visible in Steam for their checks. Then enable all eight; check search icon, visible focus, actual search activation/text entry, notifications and pop-ups."],
+      ["details-settings", "Check transparency at 0%, 40%, 80% and 100% in CSS Loader. Verify Play and Install colors independently in Original and Custom, including rest/focus and icon; check disabled and split-menu controls retain Steam's behavior. Traverse notices/tabs and return to the action row."],
+      ["launch-variants", "Check real logo launch and cancellation, generic loading, no-logo launch and shader skip. Verify art framing, no stray edge, correct bars and native actions where expected. Repeat launch and cancel with reduced motion."],
+      ["menu-layouts", "Check Steam menu and running-game controller preview, and Quick Access with keyboard open and closed. Reach the final item in Performance, another tab and Controller Settings. Verify both footer states and that inline hints remain usable."],
+      ["touch", "With touch, check the implemented interactions in Home, header/search, details and menus: taps activate the visible target, scrolling remains usable, and artwork or bars do not cover controls."],
+      ["volume-states", "Check physical volume buttons in the UI and in-game: Original and Minimal, picker color, zero and nonzero levels, centered fill, dismissal and reduced motion."],
+      ["persistence", "Reload CSS Loader and restart Steam in Gaming Mode; verify custom selections persist, then switch the tested settings back and verify the corresponding defaults take effect."]
+    ]
+  }
+}

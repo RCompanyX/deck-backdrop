@@ -1,0 +1,52 @@
+/* Match the clock's native right inset and the visible leading icon's left edge. */
+.Q6pMVWlnU08- .eOVDqb2TKgI- {
+    padding-inline-start: 10px;
+}
+
+/* Keep the wide cover aligned when Steam enlarges it on focus. */
+.Q6pMVWlnU08- .UkS643S252c-.Q3LQtVW-hN0-:focus-within {
+    translate: 5px 0;
+}
+
+/* The header renders its blurred tint separately from the search control. */
+.Atj4xeM5i3U- > .FlexGrowUniversalSearch::before,
+.Atj4xeM5i3U- > .FlexGrowUniversalSearch > .xoD0HmS4Uks- > ._2oGxKi-LGu4- {
+    display: none;
+}
+
+/* Keep the input focusable while showing only the magnifying glass at rest. */
+.Atj4xeM5i3U- > .FlexGrowUniversalSearch:not(.gpfocuswithin, :focus-within) > .xoD0HmS4Uks- > input {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Preserve contrast over the artwork. */
+.Atj4xeM5i3U- > .FlexGrowUniversalSearch > .xoD0HmS4Uks- {
+    & > .KJ6oUP9jROg- {
+        background: transparent !important; /* Steam animates the focus background. */
+    }
+
+    & > input,
+    & > input::placeholder {
+        color: white;
+    }
+
+    & > input {
+        transition: none;
+    }
+
+    & > svg {
+        color: white !important;
+    }
+
+    & > .n5-7ebhCqZE- {
+        opacity: 1;
+        /* Align the painted glyph with the cover on the left and the clock above. */
+        transform: translate(-1px, -2px);
+        transition-property: opacity;
+    }
+}
+
+.Atj4xeM5i3U- > .FlexGrowUniversalSearch:is(.gpfocuswithin, :focus-within) > .xoD0HmS4Uks- > input {
+    opacity: 1;
+}

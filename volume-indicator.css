@@ -1,0 +1,32 @@
+/* Steam's transient volume indicator in Big Picture. */
+.WcupY86KdX0- {
+  background: transparent;
+  box-shadow: none;
+}
+
+.WcupY86KdX0-:not(.gMjKGIU3OAQ-) {
+  inset-inline: 0;
+  margin-inline: auto;
+}
+
+.WcupY86KdX0- .-mv7APUvgY0-,
+.WcupY86KdX0- .iklg2eh3B-4- {
+  display: none;
+}
+
+.WcupY86KdX0- .SliderTrack {
+  background: transparent;
+  --left-track-color: var(--steam-deck-theme-volume-color, #1a9fff);
+}
+
+.WcupY86KdX0- .SliderTrack::before {
+  inset-inline: 0;
+  margin-inline: auto;
+  transition: width 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .WcupY86KdX0- .SliderTrack::before {
+    transition: none;
+  }
+}

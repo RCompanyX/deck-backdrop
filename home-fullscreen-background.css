@@ -1,0 +1,9 @@
+/* Dim the artwork toward the covers without fading it out at the bottom. */
+.Q6pMVWlnU08- .Ii-H-52Dzjw- {
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 75%), rgb(0 0 0 / 40%));
+}
+
+/* Avoid compounding the new gradient with Steam's inner mask. */
+.Q6pMVWlnU08- .Ii-H-52Dzjw- .PNqI-7IfIqw- {
+    mask-image: none;
+}

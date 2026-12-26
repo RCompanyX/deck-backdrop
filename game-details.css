@@ -1,0 +1,199 @@
+/* Game details: artwork and actions fill the initial view; Steam scrolls the rest. */
+.BasicUI {
+    --steam-deck-theme-details-motion-duration: 700ms;
+}
+
+.BasicUI .aqfOaplliDM- {
+    --steam-deck-theme-details-action-height: 80px;
+    --steam-deck-theme-details-action-overlap: calc(var(--steam-deck-theme-details-action-height) + var(--steam-deck-theme-details-footer-height, 42px));
+}
+
+.BasicUI .aqfOaplliDM- > .tBc3IiNaaho- {
+    /* The row overlaps the artwork so it shows through the row's background. */
+    margin-bottom: calc(-1 * var(--steam-deck-theme-details-action-overlap));
+}
+
+.BasicUI .aqfOaplliDM- > .tBc3IiNaaho- .i9KcRmbfbvg- {
+    height: 100vh;
+}
+
+/* Keep the artwork from dimming or shifting when the launch screen opens. */
+.BasicUI .aqfOaplliDM- > .tBc3IiNaaho- .rzNYjeGJ-u8- {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+.BasicUI .aqfOaplliDM- > .tBc3IiNaaho- .qmSsmzf9b4E- {
+    /* Steam sets top inline; the logo container already has a 16 px margin. */
+    top: auto !important;
+    bottom: var(--steam-deck-theme-details-action-overlap);
+    max-height: min(120px, 22vh);
+}
+
+/* The game details logo and actions return together when launch closes. */
+.BasicUI .aqfOaplliDM- > .tBc3IiNaaho- .hNHwGI-JZlg-.Y8NCjbBXuK4- {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .BasicUI:has(.aqfOaplliDM- > .tBc3IiNaaho- .i9KcRmbfbvg-.Y8NCjbBXuK4-)
+        > .vqj2C0UU6TI- > .Atj4xeM5i3U- > .FlexGrowUniversalSearch {
+        animation: details-top-bar-return var(--steam-deck-theme-details-motion-duration) cubic-bezier(0, 0, 0.1, 1) both;
+    }
+
+    .BasicUI .aqfOaplliDM-:has(> .tBc3IiNaaho- .i9KcRmbfbvg-.Y8NCjbBXuK4-) {
+        > .tBc3IiNaaho- .hNHwGI-JZlg-,
+        > .tDK2Pg6-zpk- .XzQVNZx-stM- {
+            animation: details-return var(--steam-deck-theme-details-motion-duration) cubic-bezier(0, 0, 0.1, 1) both;
+        }
+    }
+}
+
+@keyframes details-return {
+    from {
+        opacity: 0;
+        translate: 0 var(--steam-deck-theme-details-action-offset, 100px);
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes details-top-bar-return {
+    from {
+        opacity: 0;
+        translate: 0 -100px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.BasicUI .aqfOaplliDM- > .tDK2Pg6-zpk- .XzQVNZx-stM- {
+    background-color: rgb(0 0 0 / var(--steam-deck-theme-details-action-opacity, 20%));
+    /* Keep Steam's 16 px padding and leave room for the overlapping footer. */
+    padding-bottom: calc(16px + var(--steam-deck-theme-details-footer-height, 42px));
+}
+
+/* When a notice or tab takes focus, the lower view starts below the actions. */
+.BasicUI .xOfwJtO8ewM-:has(> .aqfOaplliDM- .FxbXgQP6ze4- > :not(.XzQVNZx-stM-, .hKFZHHtKR24-).gpfocuswithin),
+.BasicUI .xOfwJtO8ewM-:has(> .aqfOaplliDM- .k18sWxCDbgs- .gpfocus) {
+    scroll-snap-type: y mandatory;
+}
+
+.BasicUI .aqfOaplliDM- .FxbXgQP6ze4- {
+    /* Start Steam's tint below the action row, which has its own background. */
+    --steam-deck-theme-details-panel-tint: rgb(14 20 27 / 25%);
+    background: linear-gradient(transparent var(--steam-deck-theme-details-action-overlap),
+        var(--steam-deck-theme-details-panel-tint) var(--steam-deck-theme-details-action-overlap));
+    scroll-snap-align: start;
+    scroll-margin-top: calc(-1 * var(--steam-deck-theme-details-action-overlap));
+
+    @media (prefers-contrast: more) {
+        --steam-deck-theme-details-panel-tint: black;
+    }
+}
+
+/* Native launch screen: keep its actions when Steam offers to skip shader processing. */
+.BasicUI:has(.TMbLxXO0hoY-:not(.R2k41sCacAw-, .oEgC49UpFYE-, .w9aZ6l4jYak-) > ._9EruAXPiYy4- > .b7oLKTf-hV0- img):not(:has(.TMbLxXO0hoY- .B-LnKbLKnNg-)) {
+    > .vqj2C0UU6TI- > ._7byyHZsSfW4-,
+    > .vqj2C0UU6TI- > .Atj4xeM5i3U- > .FlexGrowUniversalSearch,
+    .aqfOaplliDM- > .tDK2Pg6-zpk- .XzQVNZx-stM- {
+        visibility: hidden;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &:has(.TMbLxXO0hoY-:is(.Nf1ohuuwR24-, ._2bpM-6XIRhY-, ._1lC2qAMndoI-))
+            > .vqj2C0UU6TI- > .Atj4xeM5i3U- > .FlexGrowUniversalSearch {
+            visibility: visible;
+            animation: details-top-bar-return var(--steam-deck-theme-details-motion-duration) cubic-bezier(0, 0, 0.1, 1) reverse both;
+        }
+
+        &:has(.TMbLxXO0hoY-:is(.Nf1ohuuwR24-, ._2bpM-6XIRhY-, ._1lC2qAMndoI-))
+            .aqfOaplliDM- > .tDK2Pg6-zpk- .XzQVNZx-stM- {
+            /* The top bar travels 100 px to clear its 40 px height. */
+            --steam-deck-theme-details-action-offset: calc(2.5 * var(--steam-deck-theme-details-action-overlap));
+            visibility: visible;
+            animation: details-return var(--steam-deck-theme-details-motion-duration) cubic-bezier(0, 0, 0.1, 1) reverse both;
+        }
+    }
+
+    /* Remove the lower panel tint during launch. */
+    .aqfOaplliDM- > .tDK2Pg6-zpk- .FxbXgQP6ze4- {
+        background: none;
+    }
+
+    .aqfOaplliDM- > .tBc3IiNaaho- ._1SO3fzpXZMg- {
+        position: relative;
+
+        /* Blur the background without blending the artwork edge with transparency. */
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            backdrop-filter: blur(3px);
+            pointer-events: none;
+        }
+    }
+}
+
+.BasicUI .TMbLxXO0hoY-:has(> ._9EruAXPiYy4- > .b7oLKTf-hV0- img):not(:has(.B-LnKbLKnNg-)) {
+    height: 100vh;
+    transform: none;
+
+    &:is(.Nf1ohuuwR24-, ._2bpM-6XIRhY-) {
+        opacity: 1;
+        transition: none;
+    }
+
+    /* On cancellation, hide the launch logo immediately as game details return. */
+    &:is(.R2k41sCacAw-, .oEgC49UpFYE-, .w9aZ6l4jYak-) {
+        opacity: 0;
+        transition: none;
+    }
+
+    > ._51r-1jKj1wQ-,
+    > .B5WZFwiBeeg- > :is(._3h5mo64BjlE-, .D6t0gab-ikM-),
+    > .B5WZFwiBeeg- .FdEGsnrrHj4-,
+    > ._9EruAXPiYy4- > :not(.b7oLKTf-hV0-) {
+        display: none;
+    }
+
+    > ._9EruAXPiYy4- {
+        position: absolute;
+        inset: 0;
+        justify-content: center;
+        transform: none;
+        pointer-events: none;
+    }
+
+    .b7oLKTf-hV0- {
+        height: 24vh;
+    }
+
+    .b7oLKTf-hV0- img {
+        max-width: min(680px, 85vw);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &:is(.Nf1ohuuwR24-, ._2bpM-6XIRhY-, ._1lC2qAMndoI-) .b7oLKTf-hV0- {
+            animation: details-launch-logo var(--steam-deck-theme-details-motion-duration) cubic-bezier(0, 0, 0.1, 1) both;
+        }
+    }
+}
+
+@keyframes details-launch-logo {
+    from {
+        opacity: 0;
+        translate: 0 -100px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}

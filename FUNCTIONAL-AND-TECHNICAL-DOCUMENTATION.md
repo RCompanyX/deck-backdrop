@@ -1,0 +1,241 @@
+# Deck Backdrop: Functional and Technical Documentation
+
+Development reference for the theme’s screens, behavior, CSS Loader settings, implementation files, and Steam Deck testing.
+
+## Screens
+
+| Screen | Status |
+| --- | --- |
+| Home | Customized; see `theme.json` for the current theme version. |
+| Game details | Initial view customized. |
+| Steam menu and Quick Access | Included in the bottom-bar setting; full inventory pending. |
+| Library and dialogs | Shared Steam footer covered by the bottom-bar setting. |
+| Notifications | Unchanged. |
+| Volume indicator | Minimal bar in Big Picture. |
+
+### Home
+
+- **Game covers:** The carousel sits at the bottom. The gap below the focused cover matches the top inset of the header icons: about 9 CSS px to the screen edge with **Hide bottom bar** on, or to the top of the footer with it off. The focused card shows Steam’s native game title and, when available, the native play time for the last two weeks, centered on the card’s own midpoint. The gap between this group and the artwork follows **Hide bottom bar** to balance the spacing above the cover and below it to the screen edge. The title is bold, white, and 22 CSS px, with a text shadow and no background. The group can extend beyond the card on both sides, up to 440 CSS px or 60% of the viewport, whichever is smaller. The title wraps to up to two balanced lines, and the play time appears underneath in 12 CSS px uppercase type. This is always enabled; the remaining details below the covers stay hidden. The top and bottom bars are visible by default.
+- **Panel:** Pressing **Down** from the carousel brings Steam’s news, friends, and recommendations panel into view. Pressing **Up** from the top of the panel returns focus to the carousel. Steam handles focus and scrolling.
+- **Left alignment:** With **Hide search** on, the leading magnifying glass and the Home carousel use a 10 CSS px left inset, matching the clock’s native right inset. The wide recent-game cover shifts 5 CSS px right on focus to compensate for Steam’s enlargement. With **Hide search** off (the default), the carousel uses Steam’s native left inset.
+- **Background:** With **Full-screen Home background** enabled, the selected game’s hero artwork fills Home to the bottom edge behind the covers. `home-fullscreen-background.css` replaces Steam’s two radial masks with one vertical gradient that dims the artwork from 75% opacity at the top to 40% at the bottom. Turning the setting off restores Steam’s fade. The artwork still updates when another cover is selected, and **Background image position** controls its framing in both modes.
+
+### Shared top bar
+
+- The top-bar controls sit 2 CSS px above their native position. Home’s carousel sits 2 CSS px lower to preserve the vertical balance.
+
+- The shared top bar stays transparent in Steam’s native dark-background state, including when navigating from Home to the bar. Controls keep Steam’s native focus highlight.
+- The search field, notification bell, network icon, recent chats, battery indicator, clock, active voice chat indicator, and account avatar can each be hidden wherever Steam shows its shared top bar in Gaming Mode. Recent chats and active voice chat are shown only when Steam makes them available. Hiding the bell leaves the Quick Access Notifications tab and notification pop-ups available.
+- When **Hide search** is on, the white magnifying glass stays visible on the left whenever the shared top bar is shown. The glyph shifts 1 CSS px left and 2 CSS px up from its native position to match the clock’s side and top insets. The transparent search field and its white placeholder text appear while the bar has focus. The other header controls keep their positions and Steam keeps its navigation order.
+
+### Game details
+
+- **Initial view:** The hero artwork extends behind the native action row (Play, last session, play time, and game options when available). The row has a full-width black background with adjustable transparency. It sits just above Steam’s footer and moves down when **Hide bottom bar** is enabled.
+- **Game logo:** When available, the logo sits above the action row with a 16 px gap. It keeps Steam’s horizontal placement, with its height capped at 120 px or 22% of the viewport, whichever is smaller.
+- **Game launch:** On Steam’s native launch screen with a game logo, the top bar, Steam footer, game-details action row (Play and settings), layout illustration, descriptive text, and status are hidden. The logo descends 100 px to the center and fades in over 700 ms, matching the timing of the action row on cancellation. Its space is 24% of the viewport height and its width is capped at 680 px or 85% of the viewport, whichever is smaller. Reduced motion centers it immediately. Steam retains the original screen for games without a logo, generic loading, and the actionable shader-processing screen. The theme does not delay the game.
+- **Launch artwork:** The game-details artwork keeps its framing and brightness when the launch screen opens. While the logo-only screen is visible, the native tint behind the action row is removed and a 3 px backdrop blur softens the artwork without leaving a dark line at the viewport edge.
+- **Cancel launch:** The centered logo disappears immediately. The game-details logo and action row rise together from 100 px below their usual positions and fade in over 700 ms. With reduced motion, they return without animation.
+- **Bar animations:** As the logo-only launch screen opens, the top bar slides up and the Play action row slides down; both fade out over 700 ms. The taller action row travels farther so that both bars clear their screen edges at approximately the same point in the animation. On cancellation they return in the opposite directions and fade in over the same duration. Reduced motion keeps the immediate hide and show behavior.
+- **Action row background:** The configurable tint moves with the action row. Steam’s stationary panel tint starts below the row, so a second translucent strip does not appear during the return animation.
+- **Primary button colors:** Play and Install have independent background and text/icon settings. With both Play settings on **Custom**, Play is transparent with white text and icon at rest; on focus it uses the configured colors, white and dark by default, like the settings button. Selectors are scoped to the action row and use Steam’s native button classes and icon markup. Disabled buttons and split-menu controls are excluded. Color settings do not change Steam’s focus order. Update, resume, stop, and streaming variants are pending native inspection.
+- **Below the fold:** Steam Cloud status, notices, and the Activity, Your Stuff, Community, and Game Info tabs remain in Steam’s native scroll area. Press **Down** from Play to bring the lower panel into view. Steam chooses whether a notice or a tab gets focus first; while either is focused, CSS scroll snapping keeps the action row out of view. Press **Up** from the first focusable control in the lower panel to return to the actions.
+- **Implementation:** The hero is explicitly set to the viewport height so the action row and logo share the same vertical reference. The row overlaps the hero by 80 px plus 42 px when Steam’s footer is visible. CSS preserves Steam’s focus order and artwork alignment.
+
+### Volume indicator
+
+- Pressing **Vol +** or **Vol −** shows only the filled portion of Steam’s volume bar. The track is centered horizontally at the top. The fill grows equally to both sides from the center and shrinks back toward it, with a 150 ms ease-out width transition. Reduced motion disables the width transition. The popup background, shadow, unfilled track, speaker icon, and output-device label are hidden. At zero volume the fill has zero width. Steam retains the indicator’s vertical offset, show/hide timing, and volume handling.
+
+## CSS Loader settings
+
+| Setting | Default | Values and behavior |
+| --- | --- | --- |
+| **Background image position** | Center | Center, Left, Right, Top, or Bottom. Controls how the Home background is framed. |
+| **Full-screen Home background** | On | On shows the artwork to the bottom edge; Off restores Steam’s fade. |
+| **Hide bottom bar** | Off | Removes Steam’s shared controller and keyboard hint footer from the layout. The stylesheet is injected into Big Picture, the Steam menu, and Quick Access. Inline hints are preserved. On Home and in game details, the carousel or action row moves into the freed space. The Steam side menu, its running-game panel (logo, Resume, and Controller Settings), and the Big Picture container that sizes Quick Access reclaim the 40 px bottom reservation. Quick Access retains Steam’s embedded and keyboard-open layouts. The focused Home cover sits about 9 CSS px from the bottom edge. |
+| **Action background transparency** | 80% | 0% (solid black) to 100% (no tint) in 10-point steps. CSS Loader sets `--steam-deck-theme-details-action-opacity` to the corresponding opacity. Only the game-details action background is affected. |
+| **Play: background color** | Custom (`#ffffff`) | Original keeps Steam’s background; Custom is transparent at rest and uses the picker color on focus. |
+| **Play: text and icon color** | Custom (`#0e141b`) | Original keeps Steam’s colors; Custom uses white at rest and the picker color on focus. |
+| **Install: background color** | Original | Custom opens a color picker seeded with `#1766a5`. |
+| **Install: text and icon color** | Original | Custom opens a color picker seeded with `#ffffff`. |
+| **Volume indicator** | Minimal (`#1a9fff`) | Original restores Steam’s popup. Minimal shows just the fill; **Bar color** sets `--steam-deck-theme-volume-color`. |
+| **Hide search** | Off | Off / On. Keeps the left magnifying glass visible, shows the search field only while the shared top bar has focus, and removes the separate blurred tint. |
+| **Hide notification bell** | Off | Off / On. Hides the notification shortcut in the shared top bar. |
+| **Hide network icon** | Off | Off / On. Hides the Internet settings shortcut in the shared top bar. |
+| **Hide recent chats** | Off | Off / On. Hides the recent chats shortcut in the shared top bar when Steam shows it. |
+| **Hide battery indicator** | Off | Off / On. Hides the battery indicator in the shared top bar. |
+| **Hide clock** | Off | Off / On. Hides the clock in the shared top bar. |
+| **Hide active voice chat indicator** | Off | Off / On. Hides the voice chat indicator in the shared top bar when Steam shows it. |
+| **Hide account avatar** | Off | Off / On. Hides the account shortcut in the shared top bar. |
+
+The exact English labels and values are in [`theme.json`](theme.json). Because the setting names changed, existing installations may need to reselect saved options.
+
+The manifest uses CSS Loader v8 format and the `System-Wide` catalog target. The target does not determine injection; `inject` and `patches` still define the affected CEF tabs. Theme-owned CSS variables use the `--steam-deck-theme-` prefix; Steam variables keep their native names. The prefix change does not rename saved setting labels, choices, or color picker components.
+
+## Steam Deck verification
+
+- Home left alignment: temporary CEF testing and verification after reloading CSS Loader measured 10.0 CSS px from the clock text to the right edge, 10.0 CSS px from the left edge to the magnifying glass and the wide cover without focus, and 9.9 CSS px to the cover with simulated focus in the 1231 × 693 viewport. Physical input and other viewport sizes remain pending.
+- Magnifying glass alignment: after reloading CSS Loader in the 1231 × 693 viewport, CEF measured 8.0 CSS px above the painted glyph and 7.9 CSS px above the clock’s text box. The two side insets still measure 10.0 CSS px. Physical input and other viewport sizes remain pending.
+
+- Vertical spacing: temporary CEF testing and verification after reloading CSS Loader in the 1231 × 693 viewport measured 9.0 CSS px above the magnifying glass’s SVG and 7.9 CSS px above the clock’s text box. The gap below the focused cover measured 8.1 CSS px with the footer hidden and 9.1 CSS px to the visible footer. Both footer states were verified through CSS Loader, then the original hidden state was restored. The carousel margin is −42 CSS px by default and −84 CSS px with the footer hidden; the corresponding title offsets are 56 and 14 CSS px. Physical input, other viewports, and the game-launch bar animation remain pending.
+
+- Standards review: temporary CEF testing confirmed that all eight header toggles still hide their controls without `!important`, including the search backdrop. The game-details logo retains `!important` on `top` to override Steam’s inline position. The updated Home runner reported no failures; checks blocked by the current UI state and verification after CSS Loader reload remain pending. A stable/beta compatibility matrix has not been verified.
+- Temporary CEF testing on Home confirmed that the dark gradient behind the focused top bar is removed. Verification after a CSS Loader reload and with physical input is pending.
+- Home title: An earlier CEF test on the built-in display confirmed that exactly one title is visible above the focused card. Grid padding and positioning extend the clipping area above the covers. That test used earlier title offsets of 62 and 20 CSS px; see the vertical spacing check above for the current offsets. Physical navigation, touchscreen, and external display checks are pending.
+- CEF confirmed that the title and cover have the same horizontal midpoint on both the wide (430 CSS px) and narrow (134 CSS px) Home cards.
+- With the footer hidden, live CEF testing confirmed that native play time appears below the title without clipping and preserves the 18 CSS px gap above the focused wide card. CSS Loader reload and physical input remain pending.
+- The metadata group sits 3 CSS px closer to the cover to compensate for the difference between the text box and the visible letters measured in CEF, on both card sizes and with either footer state.
+- On focus, the Home title and play time fade in together while rising 10 CSS px over 260 ms. The animation is disabled when reduced motion is requested.
+- With **Hide search** enabled, CEF showed that Steam’s `#header::before` still paints a black tint and backdrop blur separately from the hidden search field. Temporary CEF testing confirmed that the option now removes that layer too. Verification after CSS Loader reload and with physical input is pending.
+- CEF testing confirmed that simulated input moves focus from the carousel to the panel and back, the background changes with the selected game, and CSS Loader applies all five positions.
+- Home artwork: temporary CEF testing on the built-in display confirmed that the artwork reaches the viewport edge at 534 CSS px, with unchanged framing and card position. The Home regression confirmed the new outer gradient and removal of the inner mask. Toggling the setting after CSS Loader reload, visual checks with different artwork, physical input, and external display checks are pending.
+- To test Home with the controller, press **Down** from a cover and **Up** from the first item in the panel. Toggle **Hide bottom bar** to check the carousel position and confirm that the top bar stays visible.
+- Temporary CEF tests confirmed that each top-bar stylesheet matches exactly its intended element, leaves the others unchanged, and works in combination with the other seven. Recent chats and active voice chat were already hidden by Steam during the test.
+- After removing the Home scope, a temporary CEF test outside Home confirmed that each of the seven controls present in the shared header matched only its own rule. The recent chats control was absent. The Steam menu and Quick Access inspector targets did not contain a separate instance of the shared header.
+- With **Hide search** enabled on the built-in display, simulated controller input in CEF reproduced invisible focus from both the Home carousel and the game-details action row: **Up** moved Steam's navigation focus to the hidden search input; **Right** moved it to the visible network shortcut. Applying `display: none` directly to the input still let Steam choose it as its preferred entry target. That path does not call the directional scan modified by CSS Loader's Nav Patch. A temporary CEF navigation override reached the network shortcut on the first **Up** and kept focus outside the header when all controls were hidden. A separate CSS-only trial on Home showed just the native search icon while search had controller focus, with the input text hidden and the network shortcut in the same position; the icon disappeared when focus moved away. Both trials were removed after testing. Physical controller verification is pending.
+- The previous icon-only cue was verified on Home after a CSS Loader reload. For the full search bar, temporary CEF testing confirmed that clipping the unfocused field lets the browser focus the actual input, while `display: none` left browser focus on the previous control. The bar reappeared at its native width on focus and hid again when moving to Wi-Fi, whose position did not change.
+- After deploying the full search bar and refreshing CSS Loader, simulated input on Home confirmed that **Up** shows the bar and focuses the actual input, **Right** hides it and focuses Wi-Fi without shifting it, **Left** restores the bar, and **Down** from search returns focus to the carousel. The top-bar tint stayed hidden. The Home runner reported no failures; physical controller, search activation and text entry, touchscreen, and external display checks are pending.
+- After refreshing CSS Loader, CEF confirmed that the focused search background is transparent and the input text and icons are white. **Hide search** also suppresses the animated trailing magnifying glass while retaining the leading one. Temporary CEF testing confirmed that only the trailing icon is hidden. Physical controller and external display checks are pending.
+- Temporary CEF testing confirmed that the search field and leading icon remain visible when the header has focus and the search input does not. The updated rule was confirmed installed after reloading CSS Loader; physical navigation remains pending.
+- After reloading CSS Loader, CEF measured the leading magnifying glass 15 CSS px from the left edge of the search field both with and without focus on search, while the top bar had focus.
+- After reloading the always-visible icon change, CEF confirmed the same 15 CSS px alignment with focus inside and outside the header, and confirmed that the input is visible only while the header has focus.
+- Top-bar settings still need verification after a CSS Loader reload and with physical controller and touchscreen input. Check focus across the remaining buttons, including with all eight hidden; repeat with recent chats and voice chat visible and on an external display.
+- The downward touchscreen swipe still needs to be implemented and verified. External display validation is also pending.
+- Navigation stutter was also observed on Steam’s unmodified Home screen.
+- Game details: CEF on the Deck’s built-in display (854 × 534 CSS px) confirmed that the action buttons fit above the footer, Steam Cloud starts below the initial viewport, and simulated **Down**/**Up** moves between Play and Activity. Physical controller, touchscreen, external display, long titles, and games without hero artwork still need verification.
+- CEF confirmed both states of **Hide bottom bar** in game details: enabling it hides the footer and lowers the action row by 42 px while keeping the rest of the content below the initial viewport. Verification after a CSS Loader refresh is pending.
+- A temporary CEF test on the Deck confirmed that the shared footer in Library changes from visible to hidden and back when the stylesheet is added and removed. Verification after a CSS Loader refresh is pending, including Store, Downloads, Settings, dialogs, the Steam menu, and Quick Access. Physical controller, touchscreen, and external display checks are also pending.
+- A temporary CEF test confirmed that the revised rule removes the 42 px shared footer from the layout in Big Picture and that the Steam side menu grows from 454 to 494 CSS px in its 534 px viewport. The user confirmed the Steam side menu works. Before the Quick Access sizing fix, CEF confirmed the footer was hidden and focus reached the last sidebar tab, but the popup retained its 454 px viewport. Inspection of Steam’s original interface identified the Big Picture container that sizes the popup. A temporary CEF test confirmed that setting the container’s bottom offset to zero grows it from 454 to 494 CSS px and aligns it with the bottom of the screen. Verification after a CSS Loader reload, with the controller, keyboard open, in-game, and on an external display is pending.
+- A CEF screenshot confirmed that the game artwork remains visible through the full-width translucent action row with Steam’s footer hidden.
+- With a game running, temporary CEF testing confirmed that the running-game panel and its scroll area now reach the bottom of the built-in display (y=534 CSS px, up from y=494). The left Steam menu still reaches the same edge. With the stylesheet disabled, both panels end at y=494 as in Steam’s native layout. The running-game panel keeps its native vertical scrolling. Verification after a CSS Loader reload, with the physical controller and touchscreen, and on an external display is pending.
+- With **Hide bottom bar** enabled, the in-game controller layout preview flexes to fill the available height with 8 CSS px of space below the **Controller Settings** button when the content fits. On shorter views, it scrolls vertically to keep the button reachable. Temporary CEF testing confirmed the 8 px gap on the built-in display and that the button can be scrolled fully into view when the preview area is shortened. Verification after a CSS Loader reload, with physical inputs and on an external display, is pending.
+- **Hide bottom bar** also removes the separate 40 px bottom padding inside the Quick Access popup so the tabs and content flex into the reclaimed space. In a temporary CEF test on the built-in display, the tab rail and content pane both moved from y=494 to y=534, retaining their native scrolling behavior. Verification after a CSS Loader reload, with physical inputs, with the keyboard open, and on an external display is pending.
+- With **Hide bottom bar** enabled, the final native Quick Access section drops its 24 px trailing margin while retaining spacing between sections. In CEF, scrolling to the end of Performance left only the last row’s native 10 px padding below Reset to Default. Verification after a CSS Loader reload, with the controller and touchscreen, and in other tabs is pending.
+- CEF confirmed the computed background for all eleven transparency values and the 80% default. The slider itself still needs verification in CSS Loader after a refresh.
+- With the footer hidden, simulated navigation in CEF confirmed that **Down** from Play reveals the full lower view when the Deck Verified notice takes focus, then continues to Activity. **Up** from the notice returns to Play at the top.
+- CEF confirmed the 16 px gap between the logo container and action row in both states of **Hide bottom bar**, with the action row moving by 42 px. Other logo alignments and external displays remain unverified.
+- A simulated native launch screen in CEF verified that the logo is centered, the controller layout, status, and both bars are hidden, and the original presentation remains when the logo is missing or shader skipping is available. End-to-end verification after refreshing CSS Loader is pending.
+- Before-and-after CEF screenshots of a simulated launch on the built-in display confirmed that the dark line at the top disappears with the backdrop blur. A real launch after CSS Loader reload and external display verification are pending.
+- A real launch captured in CEF revealed a separate 1 CSS px native divider at the top of the logo-only screen. The theme hides the divider in that state and preserves it when Steam offers to skip shader processing. A real launch after CSS Loader reload is pending.
+- Earlier temporary CEF checks exercised the Play and Install color rules. CSS Loader displayed all four settings with the original defaults at the time. End-to-end color selection and physical controller, touchscreen, and external display checks are pending.
+- Temporary CEF testing confirmed that Play has a transparent background and white text and icon at rest, and a white background with dark text and icon when focus is simulated. After a reload, CEF confirmed both Play stylesheets and their configured color variables were injected. Physical input verification is pending.
+- Verification of the English settings after deployment and CSS Loader reload, including saved selections and physical input, is pending.
+- Volume indicator: temporary CEF CSS confirmed the transparent background and track, hidden icon, and blue or white fill. After CSS Loader reload, CEF confirmed the saved white fill and a color change through CSS Loader, then restored white. Simulated volume keys showed the indicator at 95% and 100% and confirmed that it hides again. Physical buttons, picker interaction in the UI, in-game, and external display checks are pending.
+- Volume alignment: temporary CEF CSS and a CSS Loader reload both confirmed that the track midpoint matches the built-in viewport midpoint.
+- Center-out volume fill: temporary CEF CSS confirmed equal left and right gaps and proportional widths at 0%, 25%, 50%, and 100%. After CSS Loader reload, CEF confirmed the centered fill, 150 ms transition, and saved white color. Physical button and reduced-motion checks are pending.
+
+## Theme files
+
+- [`home.css`](home.css): Home carousel, panel, and background; shared top-bar focus styling.
+- [`game-details.css`](game-details.css): Game details hero height and spacing below the action row.
+- `play-button-*.css` and `install-button-*.css`: Optional background and text/icon overrides for the primary game-details button.
+- [`volume-indicator.css`](volume-indicator.css): Big Picture-only popup styling; sets Steam’s native slider fill color and preserves its width calculation.
+- [`hide-footer.css`](hide-footer.css): Removes Steam’s shared footer, gives its reserved space back to the Steam side menu, the running-game panel, and Quick Access, and repositions the Home carousel and game-details action row. The running-game panel uses a local `--gamepadui-current-footer-height` override for its native height and bottom-margin calculations.
+- `hide-home-*.css`: One stylesheet per top-bar checkbox. Most hide a direct child of the shared Big Picture header with `display: none`. The search stylesheet hides the unfocused input with opacity, keeping it focusable and the left icon visible. Steam’s `.gpfocuswithin` class and CSS `:focus-within` on the header each reveal the input.
+- [`theme.json`](theme.json): Theme version, stylesheets, and CSS Loader settings.
+
+## Regression runner
+
+Run from the PC with the Deck in Gaming Mode and remote CEF debugging enabled.
+The [regression matrix](tests/regression-matrix.json) defines the scenes, CSS Loader
+profiles, operator instructions, and manual checks.
+
+### SteamOS update workflow
+
+1. **Before updating:** keep the same checkout and runner for both sides of the
+   comparison. Pick repeatable input states: an installed title, an installable
+   title, long or missing artwork, a real launch with and without a logo, and a
+   launch that offers shader skipping. Keep any record of those selections out of
+   the repository. Record the displayed SteamOS and Steam Client builds and
+   channels, and the Decky and CSS Loader versions.
+2. **Capture a baseline:** use `--suite smoke` for the controller route and critical
+   installed checks, or `--suite full` for the full matrix. The full suite includes
+   a native Steam profile with this theme disabled, then the default, Original
+   Play/volume, and custom profiles. For each profile use CSS Loader and reload
+   before measuring. Answer the manual checks based on physical controller, touch,
+   volume buttons, real launches and observed persistence. The runner does not
+   navigate or change saved settings.
+3. **After updating:** repeat the same suite with the same theme source, input
+   states, and display. Run separately with `--display built-in` and
+   `--display external` for a full compatibility sweep. The guided suite asks which
+   display is active; a focused run only labels the report. Compare CSS viewports
+   and device pixel ratios to verify comparable layouts. The runner records Steam's
+   CEF version and the local theme's version and source fingerprint; installed
+   checks inspect the styles and behavior in the live CEF target.
+4. **Compare the JSON reports.** A new failure in an installed check calls for
+   rechecking the same scene with the theme disabled and inspecting Steam's native
+   state. If native Steam behaves as expected, verify CSS Loader applied the
+   selected profile and then inspect the theme selectors and computed styles.
+
+Example baseline and comparison (use the actual version/build strings):
+
+```sh
+python3 tests/deck-regression.py --cef 'http://<deck-ip>:8081' --suite full --display built-in \
+  --steamos '<build and channel>' --steam '<build and channel>' \
+  --decky '<version>' --css-loader '<version>' \
+  --output /tmp/opencode/deck-before.md --json-output /tmp/opencode/deck-before.json
+
+# After updating, repeat with the new versions and deck-after output paths.
+python3 tests/deck-regression.py \
+  --compare /tmp/opencode/deck-before.json /tmp/opencode/deck-after.json
+```
+
+In the guided suite, **Enter** takes the measurement or arms a transient check;
+**s** explicitly blocks a case you cannot prepare; **q** stops and leaves
+unvisited cases pending. When armed for launch or volume, trigger the event on the
+Deck within the displayed wait window. JSON is saved after each step when
+`--json-output` is supplied. The Markdown comparison shows changed results,
+evidence, versions, and viewport dimensions. It requires the same suite or focused
+case, display label, theme source and runner; an incomplete baseline cannot
+produce a passing comparison.
+
+### Focused checks
+
+```sh
+python3 tests/deck-regression.py --check-manifest
+python3 tests/deck-regression.py --cef 'http://<deck-ip>:8081' --scene home --mode installed \
+  --output /tmp/opencode/deck-regression-home.md
+python3 tests/deck-regression.py --cef 'http://<deck-ip>:8081' --scene details-install --profile custom --mode installed
+python3 tests/deck-regression.py --cef 'http://<deck-ip>:8081' --scene volume --wait 20 --mode both
+```
+
+Replace `<deck-ip>` with your Deck’s address for live runs. Focused runs default to `--profile current`
+and `--mode both`. For the installed settings contract, choose `defaults`,
+`original` or `custom` and prepare that profile first. `--profile native` checks
+the native baseline with the theme disabled. The `details` and `launch` aliases
+detect the current variant; use explicit variants when verifying coverage. The
+five shared footer scenes are selected by the operator. Quick Access checks
+measure both its own target and its sizing container in Big Picture.
+
+- **Installed** measures the live page. **Temporary** applies local CSS in a
+  separate layer and restores it before reporting. Start with the controls and
+  footer visible to test hide transitions. Temporary results do not verify
+  settings in CSS Loader. **Manual** records input, visual checks, and settings
+  changes that require an operator.
+- `FAIL` means an expected result differed; `BLOCKED` means the required target,
+  state, or prerequisite was unavailable; `PENDING` means a case was not run;
+  `N/A` is used for optional subchecks when Steam omits a conditional element.
+- Exit `1` means at least one failure; `2` means incomplete without failures;
+  `0` means the required checks for that run passed. Manual checks are required
+  for suite approval. A focused `0` only covers that focused run.
+- Generate reports outside the theme directory. Reviewed text-only baselines may
+  be copied into `tests/baselines/` for comparison. Keep screenshots, artwork,
+  game titles, game identifiers and account data out of the archive.
+
+Before the rename to Deck Backdrop, the corrected runner reported 55 passing checks on the
+installed Home scene in a 1231 × 693 CSS px CEF viewport. It detected the
+enabled **Hide search** stylesheet and confirmed the hidden field stays
+focusable, the leading icon stays visible, and the backdrop is removed.
+This run used the existing CSS Loader settings without a fresh reload.
+Physical input, a new installed run for Deck Backdrop `0.0.1`, and the full suite remain pending.
+
+Runner validation on the integrated display (854 × 534 CSS px): the offline
+manifest checks and installed Home measurements passed. The Home diagnostics also
+measured the five background positions, the full-screen mask, and the matching
+header and footer rules; already-hidden controls blocked seven transition checks.
+Closed Quick Access and game details were correctly rejected as unavailable
+scenes. Separate Play and Install fixtures in CEF verified color, icon and all
+eleven transparency assertions and cleaned up the temporary styles. A CEF
+reveal of the existing volume popup verified the saved fill color and temporary
+samples at 0%, 25%, 50%, and 100%; the output-device label was absent. Full runs
+after applying the named profiles in CSS Loader, real launches, physical volume
+buttons, external display and physical input remain pending.

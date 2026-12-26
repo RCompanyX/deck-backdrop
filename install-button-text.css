@@ -1,0 +1,11 @@
+.BasicUI .XzQVNZx-stM- .KdVXoRuMVqo-.ucMtLnTJ6s4-[role="button"]:not([aria-disabled="true"], .HAmKIz4fv-I-, ._8cNcWBbOI1g- *, .ylRSLFomuFU- *):has(> svg > svg > .DownloadArrow) {
+    &,
+    & > .YlC8r-Sh-6g- {
+        color: var(--steam-deck-theme-details-install-text);
+    }
+
+    & > svg {
+        color: var(--steam-deck-theme-details-install-text);
+        fill: currentColor;
+    }
+}

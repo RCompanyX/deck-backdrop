@@ -1,0 +1,24 @@
+# Deck Backdrop
+
+Deck Backdrop is my personal take on the Steam Deck interface. I made it around my own tastes and how I’d like the Deck to look and feel. It’s entirely subjective: I like giving game artwork more room, putting the covers and main actions near the bottom, and keeping the extra controls out of the way when I don’t need them.
+
+This is an unofficial theme for Steam Deck.
+
+## Features
+
+- A customized Home screen and game details view.
+- Options to hide elements in the top bar and footer.
+- Settings for background position, action row transparency, and Play and Install button colors.
+- CSS Loader support.
+
+Available settings and their defaults are defined in [`theme.json`](theme.json). For implementation details and the status of verification checks, see the [functional and technical documentation](FUNCTIONAL-AND-TECHNICAL-DOCUMENTATION.md).
+
+## Installation
+
+With CSS Loader installed, copy `theme.json` and all root `.css` files into `/home/deck/homebrew/themes/deck-backdrop/` on the Deck. In Gaming Mode, open CSS Loader from Quick Access, scroll to the bottom of the theme list, and select **Refresh**. Enable `deck-backdrop` and configure its settings there. Refresh again after updating the files. See the [CSS Loader guide](https://docs.deckthemes.com/CSSLoader/theming_step_by_step/#reloading-theme).
+
+## Development
+
+I’ve used an AI assistant to help build the theme. The design choices are mine, and I use Steam Deck testing to see how they hold up in practice.
+
+The theme uses `theme.json` and the CSS files directly, with no build step. Read `AGENTS.md` and the functional and technical documentation before making changes.

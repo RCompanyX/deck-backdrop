@@ -1,0 +1,54 @@
+/* Move the game covers into the space freed by the Home footer. */
+.DaA-L7ruhkI- > .Q6pMVWlnU08- {
+    --steam-deck-theme-home-title-gap: 14px;
+}
+
+.DaA-L7ruhkI- > .Q6pMVWlnU08- > .l3JGrIrMK00- {
+    margin-bottom: -84px;
+}
+
+/* Hide Steam's footer across screens and keep inline hints. */
+._7byyHZsSfW4-:not(.Z-Bi821ijvY-) {
+    display: none;
+}
+
+/* Steam's side menu reserves 40 px for the footer even when it is hidden. */
+.vmUN9Pgmwks- > .cTzdmBsj0u8-:not(.sqoqMrIC9GY-) {
+    height: auto;
+    margin-bottom: 0;
+}
+
+/* The running-game panel uses the footer height to calculate its height and margin. */
+.vmUN9Pgmwks- > ._5aJxP5wMWhs- {
+    --gamepadui-current-footer-height: 0px;
+}
+
+/* The controller preview fills the available height and leaves space below the button. */
+.vmUN9Pgmwks- .UzTtefQAL4M- {
+    overflow-y: auto;
+    padding-block-end: 8px;
+}
+
+.vmUN9Pgmwks- .UzTtefQAL4M- > .POoMSpfg8jM- {
+    flex: 1 0 auto;
+}
+
+/* Big Picture uses this container to size the Quick Access window. */
+.BasicUI .vAH3wKorak0-:not(.zubxFHIEp78-, .-eJ3d4HHysw-) {
+    bottom: 0;
+}
+
+/* Quick Access content reserves its own space for the footer. */
+.BasicUI.z-7owsLBLxU-.h7ZbQBsAv-E- .kJMfcnIo664- {
+    padding-bottom: 0;
+}
+
+/* Keep spacing between sections and remove it after the last section. */
+.BasicUI.z-7owsLBLxU-.h7ZbQBsAv-E- .n-PUfsImslU- > .cGtmpwuGgRg-:last-child {
+    margin-block-end: 0;
+}
+
+/* Game details reclaim the freed space and keep the action row visible. */
+.BasicUI .aqfOaplliDM- {
+    --steam-deck-theme-details-footer-height: 0px;
+}

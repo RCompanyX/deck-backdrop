@@ -1,0 +1,12 @@
+.BasicUI .XzQVNZx-stM- .ylRSLFomuFU- > .KdVXoRuMVqo-.ucMtLnTJ6s4-[role="button"]:not([aria-disabled="true"], .HAmKIz4fv-I-, ._8cNcWBbOI1g- *):has(> svg > path[d^="M7.5 32.135"]) {
+    background-color: transparent;
+
+    &:is(:focus, .gpfocus) {
+        background-color: var(--steam-deck-theme-details-play-background, #fff);
+        outline: none;
+
+        &::after {
+            display: none;
+        }
+    }
+}

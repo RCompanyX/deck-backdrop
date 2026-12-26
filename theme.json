@@ -1,0 +1,150 @@
+{
+  "name": "deck-backdrop",
+  "author": "RCompanyX",
+  "version": "0.0.1",
+  "description": "Game covers at the bottom of Home and actions at the bottom of game details.",
+  "target": "System-Wide",
+  "manifest_version": 8,
+  "inject": {
+    "home.css": ["bigpicture"],
+    "game-details.css": ["bigpicture"]
+  },
+  "patches": {
+    "Background image position": {
+      "type": "dropdown",
+      "default": "Center",
+      "values": {
+        "Center": {},
+        "Left": {
+          "--steam-deck-theme-home-background-position": ["left center", "bigpicture"]
+        },
+        "Right": {
+          "--steam-deck-theme-home-background-position": ["right center", "bigpicture"]
+        },
+        "Top": {
+          "--steam-deck-theme-home-background-position": ["center top", "bigpicture"]
+        },
+        "Bottom": {
+          "--steam-deck-theme-home-background-position": ["center bottom", "bigpicture"]
+        }
+      }
+    },
+    "Full-screen Home background": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {
+        "No": {},
+        "Yes": {
+          "home-fullscreen-background.css": ["bigpicture"]
+        }
+      }
+    },
+    "Hide bottom bar": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {
+        "No": {},
+        "Yes": {
+          "hide-footer.css": ["bigpicture", "MainMenu.*", "QuickAccess.*"]
+        }
+      }
+    },
+    "Action background transparency": {
+      "type": "slider",
+      "default": "80 %",
+      "values": {
+        "0 %": {"--steam-deck-theme-details-action-opacity": ["100%", "bigpicture"]},
+        "10 %": {"--steam-deck-theme-details-action-opacity": ["90%", "bigpicture"]},
+        "20 %": {"--steam-deck-theme-details-action-opacity": ["80%", "bigpicture"]},
+        "30 %": {"--steam-deck-theme-details-action-opacity": ["70%", "bigpicture"]},
+        "40 %": {"--steam-deck-theme-details-action-opacity": ["60%", "bigpicture"]},
+        "50 %": {"--steam-deck-theme-details-action-opacity": ["50%", "bigpicture"]},
+        "60 %": {"--steam-deck-theme-details-action-opacity": ["40%", "bigpicture"]},
+        "70 %": {"--steam-deck-theme-details-action-opacity": ["30%", "bigpicture"]},
+        "80 %": {"--steam-deck-theme-details-action-opacity": ["20%", "bigpicture"]},
+        "90 %": {"--steam-deck-theme-details-action-opacity": ["10%", "bigpicture"]},
+        "100 %": {"--steam-deck-theme-details-action-opacity": ["0%", "bigpicture"]}
+      }
+    },
+    "Play: background color": {
+      "type": "dropdown",
+      "default": "Custom",
+      "values": {"Original": {}, "Custom": {"play-button-background.css": ["bigpicture"]}},
+      "components": [
+        {"name": "Background color", "type": "color-picker", "on": "Custom", "default": "#ffffff", "css_variable": "steam-deck-theme-details-play-background", "tabs": ["bigpicture"]}
+      ]
+    },
+    "Play: text and icon color": {
+      "type": "dropdown",
+      "default": "Custom",
+      "values": {"Original": {}, "Custom": {"play-button-text.css": ["bigpicture"]}},
+      "components": [
+        {"name": "Text and icon color", "type": "color-picker", "on": "Custom", "default": "#0e141b", "css_variable": "steam-deck-theme-details-play-text", "tabs": ["bigpicture"]}
+      ]
+    },
+    "Install: background color": {
+      "type": "dropdown",
+      "default": "Original",
+      "values": {"Original": {}, "Custom": {"install-button-background.css": ["bigpicture"]}},
+      "components": [
+        {"name": "Background color", "type": "color-picker", "on": "Custom", "default": "#1766a5", "css_variable": "steam-deck-theme-details-install-background", "tabs": ["bigpicture"]}
+      ]
+    },
+    "Install: text and icon color": {
+      "type": "dropdown",
+      "default": "Original",
+      "values": {"Original": {}, "Custom": {"install-button-text.css": ["bigpicture"]}},
+      "components": [
+        {"name": "Text and icon color", "type": "color-picker", "on": "Custom", "default": "#ffffff", "css_variable": "steam-deck-theme-details-install-text", "tabs": ["bigpicture"]}
+      ]
+    },
+    "Volume indicator": {
+      "type": "dropdown",
+      "default": "Minimal",
+      "values": {"Original": {}, "Minimal": {"volume-indicator.css": ["bigpicture"]}},
+      "components": [
+        {"name": "Bar color", "type": "color-picker", "on": "Minimal", "default": "#1a9fff", "css_variable": "steam-deck-theme-volume-color", "tabs": ["bigpicture"]}
+      ]
+    },
+    "Hide search": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-search.css": ["bigpicture"]}}
+    },
+    "Hide notification bell": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-notification-bell.css": ["bigpicture"]}}
+    },
+    "Hide network icon": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-network.css": ["bigpicture"]}}
+    },
+    "Hide recent chats": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-recent-chats.css": ["bigpicture"]}}
+    },
+    "Hide battery indicator": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-battery.css": ["bigpicture"]}}
+    },
+    "Hide clock": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-clock.css": ["bigpicture"]}}
+    },
+    "Hide active voice chat indicator": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-voice-chat.css": ["bigpicture"]}}
+    },
+    "Hide account avatar": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-profile.css": ["bigpicture"]}}
+    }
+  }
+}
