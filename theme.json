@@ -1,7 +1,7 @@
 {
   "name": "deck-backdrop",
   "author": "RCompanyX",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Game covers at the bottom of Home and actions at the bottom of game details.",
   "target": "System-Wide",
   "manifest_version": 8,
