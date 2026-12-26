@@ -5,7 +5,7 @@
 
 /* Keep the wide cover aligned when Steam enlarges it on focus. */
 .Q6pMVWlnU08- .UkS643S252c-.Q3LQtVW-hN0-:focus-within {
-    translate: 5px 0;
+    translate: 11px 0;
 }
 
 /* The header renders its blurred tint separately from the search control. */

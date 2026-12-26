@@ -52,6 +52,32 @@
     margin-block-end: calc(-16px - var(--steam-deck-theme-home-grid-padding));
 }
 
+/* Make room for the wide cover without changing Steam's carousel layout. */
+.Q6pMVWlnU08- .eOVDqb2TKgI- .UkS643S252c-:not(.Q3LQtVW-hN0-) {
+    left: 0;
+}
+
+.Q6pMVWlnU08- .eOVDqb2TKgI-:has(.UkS643S252c-.Q3LQtVW-hN0-:focus-within)
+    .UkS643S252c-:not(.Q3LQtVW-hN0-) {
+    left: 24px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .Q6pMVWlnU08- .eOVDqb2TKgI- .UkS643S252c-:not(.Q3LQtVW-hN0-) {
+        transition: left 300ms cubic-bezier(0.16, 0.86, 0.43, 0.99);
+    }
+}
+
+/* Raise the wide card as a unit so the neighboring cover cannot hide its focus animation. */
+.Q6pMVWlnU08- .UkS643S252c-.Q3LQtVW-hN0-:focus-within {
+    z-index: 1;
+}
+
+/* Use the same focus depth as Steam's narrow covers, with Steam's own transition. */
+.Q6pMVWlnU08- .UkS643S252c-.Q3LQtVW-hN0- ._8yMpZzQWXLQ-.Focusable:focus {
+    transform: translateZ(15px);
+}
+
 /* Move the native title and play time above the focused card. */
 .Q6pMVWlnU08- .UkS643S252c-:focus-within .bxuznikjijI-,
 .Q6pMVWlnU08- .UkS643S252c-:focus-within .bxuznikjijI- :is(.t6zEpkXPr10-, ._7binBMtXv2E-, .NbIMWHffcxM-, .ZZkmNwpwp2o-) {

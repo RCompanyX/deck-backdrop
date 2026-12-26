@@ -255,6 +255,18 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
                 const gap = rounded(bottom - rect(cover).bottom);
                 if (native) observe("home/cover-inset", `${gap} CSS px to footer or viewport edge.`);
                 else {
+                    if (focused.matches(".Q3LQtVW-hN0-")) {
+                        check("home/wide-cover-stacking", style(focused, "z-index"), "1");
+                        const capsule = find("._8yMpZzQWXLQ-:focus", focused);
+                        if (requireElement("home/wide-cover-depth", capsule)) {
+                            check("home/wide-cover-depth",
+                                new DOMMatrix(style(capsule, "transform")).m43, 15, 0.5);
+                        }
+                        const nextCover = find(".UkS643S252c-:not(.Q3LQtVW-hN0-) img", carouselElement);
+                        if (requireElement("home/wide-cover-gap", nextCover)) {
+                            check("home/wide-cover-gap", rect(nextCover).left > rect(cover).right, true);
+                        }
+                    }
                     check("home/cover-inset", gap, 9, 4);
                     const title = find(".mD402PM9LNI-", focused);
                     if (requireElement("home/title", title)) {
