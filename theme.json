@@ -112,6 +112,11 @@
       "default": "No",
       "values": {"No": {}, "Yes": {"hide-home-profile.css": ["bigpicture"]}}
     },
+    "Steam menu: style": {
+      "type": "dropdown",
+      "default": "Minimal",
+      "values": {"Original": {}, "Minimal": {"steam-menu.css": ["bigpicture", "MainMenu.*"]}}
+    },
     "General: hide bottom bar": {
       "type": "checkbox",
       "default": "No",

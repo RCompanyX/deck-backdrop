@@ -25,7 +25,7 @@
   "profiles": {
     "native": "Disable this theme in CSS Loader and reload. Keep the rest of the comparison setup consistent.",
     "defaults": "Enable the test theme, use every default from theme.json and reload CSS Loader.",
-    "original": "Keep the defaults except set both Details button color options and General: volume indicator to Original, then reload CSS Loader.",
+    "original": "Keep the defaults except set both Details button color options, Steam menu: style and General: volume indicator to Original, then reload CSS Loader.",
     "custom": "Use Top background position, full-screen background Off, General: hide bottom bar On, 40% action transparency, and all eight Top bar hides On. Set the Details button background to #d42b63 and text/icon to #f7e394 in Custom. Set Minimal volume color to #d42b63, then reload CSS Loader."
   },
   "smoke": [
@@ -35,7 +35,7 @@
   "full": [
     ["native", "home", "details-play", "steam", "quick", "launch-logo", "volume"],
     ["defaults", "home", "details-play", "details-install", "steam", "quick", "volume", "library", "store", "downloads", "settings", "dialog"],
-    ["original", "details-play", "volume"],
+    ["original", "details-play", "steam", "volume"],
     ["custom", "home", "home-header", "details-play", "details-install", "quick", "quick-keyboard", "launch-logo", "steam-running", "launch-no-logo", "launch-loading", "launch-shaders", "volume", "volume:zero", "library", "store", "downloads", "settings", "dialog", "home:reduced", "launch-logo:reduced", "volume:reduced"]
   ],
   "manual": {
@@ -52,7 +52,7 @@
       ["header-settings", "In CSS Loader toggle each of the eight Top bar options Off → On → Off, verifying the affected control and its neighbors. Make recent chats and active voice chat visible in Steam for their checks. Then enable all eight; check search icon, visible focus, actual search activation/text entry, notifications and pop-ups."],
       ["details-settings", "Check transparency at 0%, 40%, 80% and 100% in CSS Loader. Verify Details button colors in Original and Custom, including rest/focus and icon, on Play, Install, Update, Pause, Resume and Stream when available; check waiting states (Stopping, Launching, queued) use the dimmed design, and the Stop button beside Resume and split-menu controls retain Steam's style. Traverse notices/tabs and return to the action row."],
       ["launch-variants", "Check real logo launch and cancellation, generic loading, no-logo launch and shader skip. Verify art framing, no stray edge, correct bars and native actions where expected. Repeat launch and cancel with reduced motion."],
-      ["menu-layouts", "Check Steam menu and running-game controller preview, and Quick Access with keyboard open and closed. Reach the final item in Performance, another tab and Controller Settings. Verify both footer states and that inline hints remain usable."],
+      ["menu-layouts", "Check Steam menu: style in Original and Minimal, including focus on the current section and every row, over light and dark screens and over a running game. Check the running-game controller preview, and Quick Access with keyboard open and closed. Reach the final item in Performance, another tab and Controller Settings. Verify both footer states and that inline hints remain usable."],
       ["touch", "With touch, check the implemented interactions in Home, header/search, details and menus: taps activate the visible target, scrolling remains usable, and artwork or bars do not cover controls."],
       ["volume-states", "Check physical volume buttons in the UI and in-game: Original and Minimal, picker color, zero and nonzero levels, centered fill, dismissal and reduced motion."],
       ["persistence", "Reload CSS Loader and restart Steam in Gaming Mode; verify custom selections persist, then switch the tested settings back and verify the corresponding defaults take effect."]

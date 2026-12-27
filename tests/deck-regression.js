@@ -557,6 +557,18 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
             && (scene !== "steam-running" || requireElement("steam/preview", visible(find(preview)) && panel, true))) {
             if (installed) {
                 observe("steam/layout", `${rounded(rect(menu).height)} CSS px high.`);
+                const active = hasFile("steam-menu.css", "background-color");
+                const minimal = profile === "current" ? active : !native && profile !== "original";
+                fileState("steam/style", "steam-menu.css", minimal, "background-color");
+                if (minimal) {
+                    check("steam/panel", style(menu, "background-color"), "rgba(0, 0, 0, 0)");
+                    const focused = find(".K8qCeOKfwRI-:is(:focus, .gpfocus)", menu);
+                    if (focused) check("steam/focus", style(focused, "background-color"), "rgb(255, 255, 255)");
+                    else report("N/A", "steam/focus", "No menu item has focus.");
+                    const bar = find(".qoFVlqx8dbI-", menu);
+                    if (bar) check("steam/section-bar", rounded(rect(bar).height), rounded(rect(bar.parentElement).height / 2), 1);
+                    else report("N/A", "steam/section-bar", "No current section is shown.");
+                }
                 if (footerHidden) check("steam/menu-edge", rounded(rect(menu).bottom - innerHeight), 0, 2);
                 if (scene === "steam-running" && footerHidden) {
                     check("steam/running-panel-edge", rounded(rect(panel).bottom - innerHeight), 0, 2);
