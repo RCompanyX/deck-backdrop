@@ -295,11 +295,11 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
                 check("home/carousel-margin", style(carouselElement, "margin-bottom"), footerHidden ? "-84px" : "-42px");
                 computed("home/inactive-details-hidden", `${carousel} :is(.xtBr-L5Owus-, .bxuznikjijI-, ._42qC-aV-Q5I-)`,
                     "visibility", "hidden");
-                const full = profile === "current" ? hasFile(fullFile, "mask-image") : profileOption("Full-screen Home background", "No") === "Yes";
+                const full = profile === "current" ? hasFile(fullFile, "mask-image") : profileOption("Home: full-screen background", "No") === "Yes";
                 fileState("home/fullscreen", fullFile, full, "mask-image");
                 if (image && profile !== "current") {
                     check("home/background-position", style(image, "object-position"),
-                        positionValues[profileOption("Background image position", "Top")]);
+                        positionValues[profileOption("Home: background position", "Top")]);
                 } else if (!image) {
                     report("BLOCKED", "home/background-position", "Choose a cover with hero artwork for the framing check.");
                 }
@@ -318,7 +318,7 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
         if (diagnose) {
             temporary("home.css", () => {
                 if (!requireElement("home/background-image", image, true)) return;
-                for (const [label, values] of Object.entries(patches["Background image position"].values)) {
+                for (const [label, values] of Object.entries(patches["Home: background position"].values)) {
                     const property = "--steam-deck-theme-home-background-position";
                     overriding(image, {[property]: values[property]?.[0] || "center"}, () =>
                         check(`home/background-position/${label}`, style(image, "object-position"), positionValues[label]));
@@ -335,10 +335,10 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
     const checkedButton = button => {
         const focused = () => button.matches(":focus, .gpfocus");
         for (const [label, property, custom, rest] of [
-            ["background color", "background-color", "#d42b63", "rgba(0, 0, 0, 0)"],
-            ["text and icon color", "color", "#f7e394", "rgb(255, 255, 255)"],
+            ["button background color", "background-color", "#d42b63", "rgba(0, 0, 0, 0)"],
+            ["button text and icon color", "color", "#f7e394", "rgb(255, 255, 255)"],
         ]) {
-            const setting = `Main button: ${label}`;
+            const setting = `Details: ${label}`;
             const patch = patches[setting];
             const file = Object.keys(patch.values.Custom)[0];
             const component = patch.components[0];
@@ -396,7 +396,7 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
                 computed("details/lower-panel-snap", `${details} .FxbXgQP6ze4-`, "scroll-snap-align", "start");
                 check("details/action-padding", style(action, "padding-bottom"), footerHidden ? "16px" : "58px");
                 if (profile !== "current") check("details/action-transparency", style(action, "background-color"),
-                    opacityColor(profileOption("Action background transparency", "40 %")));
+                    opacityColor(profileOption("Details: action row transparency", "40 %")));
                 const gameLogo = find(`${hero} .qmSsmzf9b4E-`);
                 if (gameLogo && visible(gameLogo)) {
                     check("details/logo-height-limit", Number.parseFloat(style(gameLogo, "max-height")),
@@ -409,7 +409,7 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
         }
         if (diagnose) temporary("game-details.css", () => {
             const property = "--steam-deck-theme-details-action-opacity";
-            for (const [label, values] of Object.entries(patches["Action background transparency"].values)) {
+            for (const [label, values] of Object.entries(patches["Details: action row transparency"].values)) {
                 overriding(action, {[property]: values[property][0]}, () =>
                     check(`details/transparency/${label}`, style(action, "background-color"), opacityColor(label)));
             }
@@ -497,7 +497,7 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
         };
         const active = hasFile("volume-indicator.css", "box-shadow");
         const minimal = profile === "current" ? active : !native && profile !== "original"
-            && profileOption("Volume indicator", "Minimal") === "Minimal";
+            && profileOption("General: volume indicator", "Minimal") === "Minimal";
         const color = "#d42b63";
         const level = Number(slider.getAttribute("aria-valuenow"));
         observe("volume/level", `Slider ${variant === "zero" ? "at zero" : level === 0 ? "at zero" : "above zero"}; reduced motion ${reduced ? "on" : "off"}.`);
@@ -506,7 +506,7 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
             if (minimal) {
                 const variable = style(track, "--steam-deck-theme-volume-color");
                 const expected = profile === "custom" ? color : profile === "current" && /^#[\da-f]{6}$/i.test(variable)
-                    ? variable : patches["Volume indicator"].components[0].default;
+                    ? variable : patches["General: volume indicator"].components[0].default;
                 checkMinimal(rgb(expected), "volume");
                 geometry(level, "volume/fill");
             } else {

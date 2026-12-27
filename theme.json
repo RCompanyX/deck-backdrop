@@ -10,7 +10,7 @@
     "game-details.css": ["bigpicture"]
   },
   "patches": {
-    "Background image position": {
+    "Home: background position": {
       "type": "dropdown",
       "default": "Center",
       "values": {
@@ -29,7 +29,7 @@
         }
       }
     },
-    "Full-screen Home background": {
+    "Home: full-screen background": {
       "type": "checkbox",
       "default": "Yes",
       "values": {
@@ -39,17 +39,7 @@
         }
       }
     },
-    "Hide bottom bar": {
-      "type": "checkbox",
-      "default": "No",
-      "values": {
-        "No": {},
-        "Yes": {
-          "hide-footer.css": ["bigpicture", "MainMenu.*", "QuickAccess.*"]
-        }
-      }
-    },
-    "Action background transparency": {
+    "Details: action row transparency": {
       "type": "slider",
       "default": "80 %",
       "values": {
@@ -66,7 +56,7 @@
         "100 %": {"--steam-deck-theme-details-action-opacity": ["0%", "bigpicture"]}
       }
     },
-    "Main button: background color": {
+    "Details: button background color": {
       "type": "dropdown",
       "default": "Custom",
       "values": {"Original": {}, "Custom": {"main-button-background.css": ["bigpicture"]}},
@@ -74,7 +64,7 @@
         {"name": "Background color", "type": "color-picker", "on": "Custom", "default": "#ffffff", "css_variable": "steam-deck-theme-details-button-background", "tabs": ["bigpicture"]}
       ]
     },
-    "Main button: text and icon color": {
+    "Details: button text and icon color": {
       "type": "dropdown",
       "default": "Custom",
       "values": {"Original": {}, "Custom": {"main-button-text.css": ["bigpicture"]}},
@@ -82,53 +72,63 @@
         {"name": "Text and icon color", "type": "color-picker", "on": "Custom", "default": "#0e141b", "css_variable": "steam-deck-theme-details-button-text", "tabs": ["bigpicture"]}
       ]
     },
-    "Volume indicator": {
+    "Top bar: hide search": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-search.css": ["bigpicture"]}}
+    },
+    "Top bar: hide notification bell": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-notification-bell.css": ["bigpicture"]}}
+    },
+    "Top bar: hide network icon": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-network.css": ["bigpicture"]}}
+    },
+    "Top bar: hide recent chats": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-recent-chats.css": ["bigpicture"]}}
+    },
+    "Top bar: hide battery indicator": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-battery.css": ["bigpicture"]}}
+    },
+    "Top bar: hide clock": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-clock.css": ["bigpicture"]}}
+    },
+    "Top bar: hide active voice chat": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-voice-chat.css": ["bigpicture"]}}
+    },
+    "Top bar: hide account avatar": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {"No": {}, "Yes": {"hide-home-profile.css": ["bigpicture"]}}
+    },
+    "General: hide bottom bar": {
+      "type": "checkbox",
+      "default": "No",
+      "values": {
+        "No": {},
+        "Yes": {
+          "hide-footer.css": ["bigpicture", "MainMenu.*", "QuickAccess.*"]
+        }
+      }
+    },
+    "General: volume indicator": {
       "type": "dropdown",
       "default": "Minimal",
       "values": {"Original": {}, "Minimal": {"volume-indicator.css": ["bigpicture"]}},
       "components": [
         {"name": "Bar color", "type": "color-picker", "on": "Minimal", "default": "#1a9fff", "css_variable": "steam-deck-theme-volume-color", "tabs": ["bigpicture"]}
       ]
-    },
-    "Hide search": {
-      "type": "checkbox",
-      "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-search.css": ["bigpicture"]}}
-    },
-    "Hide notification bell": {
-      "type": "checkbox",
-      "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-notification-bell.css": ["bigpicture"]}}
-    },
-    "Hide network icon": {
-      "type": "checkbox",
-      "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-network.css": ["bigpicture"]}}
-    },
-    "Hide recent chats": {
-      "type": "checkbox",
-      "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-recent-chats.css": ["bigpicture"]}}
-    },
-    "Hide battery indicator": {
-      "type": "checkbox",
-      "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-battery.css": ["bigpicture"]}}
-    },
-    "Hide clock": {
-      "type": "checkbox",
-      "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-clock.css": ["bigpicture"]}}
-    },
-    "Hide active voice chat indicator": {
-      "type": "checkbox",
-      "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-voice-chat.css": ["bigpicture"]}}
-    },
-    "Hide account avatar": {
-      "type": "checkbox",
-      "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-profile.css": ["bigpicture"]}}
     }
   }
 }
