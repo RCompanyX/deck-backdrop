@@ -66,36 +66,20 @@
         "100 %": {"--steam-deck-theme-details-action-opacity": ["0%", "bigpicture"]}
       }
     },
-    "Play: background color": {
+    "Main button: background color": {
       "type": "dropdown",
       "default": "Custom",
-      "values": {"Original": {}, "Custom": {"play-button-background.css": ["bigpicture"]}},
+      "values": {"Original": {}, "Custom": {"main-button-background.css": ["bigpicture"]}},
       "components": [
-        {"name": "Background color", "type": "color-picker", "on": "Custom", "default": "#ffffff", "css_variable": "steam-deck-theme-details-play-background", "tabs": ["bigpicture"]}
+        {"name": "Background color", "type": "color-picker", "on": "Custom", "default": "#ffffff", "css_variable": "steam-deck-theme-details-button-background", "tabs": ["bigpicture"]}
       ]
     },
-    "Play: text and icon color": {
+    "Main button: text and icon color": {
       "type": "dropdown",
       "default": "Custom",
-      "values": {"Original": {}, "Custom": {"play-button-text.css": ["bigpicture"]}},
+      "values": {"Original": {}, "Custom": {"main-button-text.css": ["bigpicture"]}},
       "components": [
-        {"name": "Text and icon color", "type": "color-picker", "on": "Custom", "default": "#0e141b", "css_variable": "steam-deck-theme-details-play-text", "tabs": ["bigpicture"]}
-      ]
-    },
-    "Install: background color": {
-      "type": "dropdown",
-      "default": "Original",
-      "values": {"Original": {}, "Custom": {"install-button-background.css": ["bigpicture"]}},
-      "components": [
-        {"name": "Background color", "type": "color-picker", "on": "Custom", "default": "#1766a5", "css_variable": "steam-deck-theme-details-install-background", "tabs": ["bigpicture"]}
-      ]
-    },
-    "Install: text and icon color": {
-      "type": "dropdown",
-      "default": "Original",
-      "values": {"Original": {}, "Custom": {"install-button-text.css": ["bigpicture"]}},
-      "components": [
-        {"name": "Text and icon color", "type": "color-picker", "on": "Custom", "default": "#ffffff", "css_variable": "steam-deck-theme-details-install-text", "tabs": ["bigpicture"]}
+        {"name": "Text and icon color", "type": "color-picker", "on": "Custom", "default": "#0e141b", "css_variable": "steam-deck-theme-details-button-text", "tabs": ["bigpicture"]}
       ]
     },
     "Volume indicator": {

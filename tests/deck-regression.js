@@ -332,21 +332,20 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
         checkFooter();
     };
 
-    const checkedButton = (button, name) => {
-        const play = name === "Play";
+    const checkedButton = button => {
         const focused = () => button.matches(":focus, .gpfocus");
-        for (const [label, property, custom] of [
-            ["background color", "background-color", "#d42b63"], ["text and icon color", "color", "#f7e394"],
+        for (const [label, property, custom, rest] of [
+            ["background color", "background-color", "#d42b63", "rgba(0, 0, 0, 0)"],
+            ["text and icon color", "color", "#f7e394", "rgb(255, 255, 255)"],
         ]) {
-            const setting = `${name}: ${label}`;
+            const setting = `Main button: ${label}`;
             const patch = patches[setting];
             const file = Object.keys(patch.values.Custom)[0];
             const component = patch.components[0];
             const variable = `--${component.css_variable}`;
-            const signature = property === "color" && play ? "--steam-deck-theme-play-foreground" : property;
-            const expectedCustom = profile === "current" ? hasFile(file, signature)
+            const expectedCustom = profile === "current" ? hasFile(file)
                 : !native && profile !== "original" && profileOption(setting, "Custom") === "Custom";
-            const id = `details/${name.toLowerCase()}/${property}`;
+            const id = `details/button/${property}`;
             const checkColor = (expected, scope = id) => {
                 check(scope, style(button, property), expected);
                 if (property === "color") {
@@ -354,22 +353,21 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
                     if (requireElement(`${scope}/icon`, icon)) check(`${scope}/icon`, style(icon, "fill"), expected);
                 }
             };
-            const rest = property === "color" ? "rgb(255, 255, 255)" : "rgba(0, 0, 0, 0)";
             if (installed) {
-                fileState(id, file, expectedCustom, signature);
+                fileState(id, file, expectedCustom, property === "color" ? "color" : "background");
                 if (expectedCustom && profile !== "current") {
-                    checkColor(play && !focused() ? rest : rgb(profile === "custom" ? custom : component.default));
+                    checkColor(focused() ? rgb(profile === "custom" ? custom : component.default) : rest);
                 }
             }
             if (!diagnose) continue;
             temporary(file, () => overriding(button, {[variable]: custom, transition: "none"}, () => {
-                if (play && !focused()) checkColor(rest, `${id}/rest`);
+                if (!focused()) checkColor(rest, `${id}/rest`);
                 const hadFocus = button.classList.contains("gpfocus");
                 try {
-                    if (play) button.classList.add("gpfocus");
+                    button.classList.add("gpfocus");
                     checkColor(rgb(custom), `${id}/custom`);
                 } finally {
-                    if (play && !hadFocus) button.classList.remove("gpfocus");
+                    if (!hadFocus) button.classList.remove("gpfocus");
                 }
             }));
         }
@@ -378,18 +376,15 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
     const checkDetails = () => {
         const action = find(actions);
         if (!requireElement("details/scene", visible(action) && action, true)) return;
-        const buttons = ["Play", "Install"].map(name => {
-            const button = find(sourceSelector(`${name.toLowerCase()}-button-background.css`));
-            return [name, visible(button) ? button : null];
-        });
-        const expected = scene === "details-play" ? "Play" : scene === "details-install" ? "Install" : null;
-        const [name, button] = (expected && buttons.find(([label]) => label === expected))
-            || buttons.find(([, match]) => match) || ["primary", null];
-        if (!button && buttons.some(([, match]) => match)) {
-            report("BLOCKED", "details/button-state", `Open the ${name} variant of game details.`);
+        const match = find(sourceSelector("main-button-background.css"));
+        const button = visible(match) ? match : null;
+        // Steam marks Install, Download, PreLoad and download Resume with the same arrow.
+        const expected = {"details-play": ".ylRSLFomuFU- > *", "details-install": ":has(.DownloadArrow)"}[scene];
+        if (button && expected && !button.matches(expected)) {
+            report("BLOCKED", "details/button-state", "Open the game details variant named by this scene.");
             return;
         }
-        if (requireElement("details/primary-button", button)) checkedButton(button, name);
+        if (requireElement("details/primary-button", button)) checkedButton(button);
         if (installed) {
             check("details/action-row-rule", hasRule(actions, "background-color"), !native);
             const heroFrame = find(`${hero} .i9KcRmbfbvg-`);

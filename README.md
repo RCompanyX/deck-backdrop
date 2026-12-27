@@ -8,7 +8,7 @@ This is an unofficial theme for Steam Deck.
 
 - A customized Home screen and game details view.
 - Options to hide elements in the top bar and footer.
-- Settings for background position, action row transparency, and Play and Install button colors.
+- Settings for background position, action row transparency, and main button colors.
 - CSS Loader support.
 
 Available settings and their defaults are defined in [`theme.json`](theme.json). For implementation details and the status of verification checks, see the [functional and technical documentation](FUNCTIONAL-AND-TECHNICAL-DOCUMENTATION.md).

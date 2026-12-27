@@ -1,0 +1,27 @@
+/* Same scope as main-button-background.css. */
+.BasicUI .XzQVNZx-stM- .-hiWGIFEsJs-:not(._8cNcWBbOI1g-) > .KdVXoRuMVqo-.ucMtLnTJ6s4-[role="button"]:not([aria-disabled="true"]) {
+    color: #fff;
+
+    &:is(:focus, .gpfocus) {
+        color: var(--steam-deck-theme-details-button-text, #0e141b);
+    }
+
+    & .YlC8r-Sh-6g-,
+    & svg {
+        color: inherit;
+    }
+
+    & svg {
+        fill: currentColor;
+    }
+}
+
+/* Waiting states keep light text because their focus background is translucent. */
+.BasicUI .XzQVNZx-stM- .-hiWGIFEsJs-._8cNcWBbOI1g- > .KdVXoRuMVqo-.ucMtLnTJ6s4- {
+    color: rgb(255 255 255 / 70%);
+
+    & .YlC8r-Sh-6g-,
+    & svg {
+        color: inherit;
+    }
+}

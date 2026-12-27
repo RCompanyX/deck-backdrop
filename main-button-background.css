@@ -1,0 +1,28 @@
+/* Steam uses one component for every primary action; its container marks states without an action. */
+.BasicUI .XzQVNZx-stM- .-hiWGIFEsJs-:not(._8cNcWBbOI1g-) > .KdVXoRuMVqo-.ucMtLnTJ6s4-[role="button"]:not([aria-disabled="true"]) {
+    background: transparent;
+
+    &:is(:focus, .gpfocus) {
+        background: var(--steam-deck-theme-details-button-background, #fff);
+        outline: none;
+    }
+
+    /* Steam's colored focus and hover shimmer. */
+    &::after {
+        display: none;
+    }
+}
+
+/* Waiting states (stopping, launching, queued): same design, dimmed because Steam ignores the press. */
+.BasicUI .XzQVNZx-stM- .-hiWGIFEsJs-._8cNcWBbOI1g- > .KdVXoRuMVqo-.ucMtLnTJ6s4- {
+    background: transparent;
+
+    &:is(:focus, .gpfocus) {
+        background: color-mix(in srgb, var(--steam-deck-theme-details-button-background, #fff) 20%, transparent);
+        outline: none;
+    }
+
+    &::after {
+        display: none;
+    }
+}
