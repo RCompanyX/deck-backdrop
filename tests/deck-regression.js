@@ -561,7 +561,7 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
                 const minimal = profile === "current" ? active : !native && profile !== "original";
                 fileState("steam/style", "steam-menu.css", minimal, "background-color");
                 if (minimal) {
-                    check("steam/panel", style(menu, "background-color"), "rgba(0, 0, 0, 0)");
+                    check("steam/panel", style(menu, "background-color"), innerWidth >= 400 ? "rgba(0, 0, 0, 0.7)" : "rgba(0, 0, 0, 0)");
                     const focused = find(".K8qCeOKfwRI-:is(:focus, .gpfocus)", menu);
                     if (focused) check("steam/focus", style(focused, "background-color"), "rgb(255, 255, 255)");
                     else report("N/A", "steam/focus", "No menu item has focus.");

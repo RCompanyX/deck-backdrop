@@ -1,6 +1,6 @@
 /*
  * Steam menu: white focus and a thin bar for the current section.
- * Big Picture paints the panel below: the menu is a separate view, and splitting the tint
+ * Without a running game, Big Picture paints the panel below: the menu is a separate view, and splitting the tint
  * between both leaves a seam at the top bar while they move.
  */
 .vmUN9Pgmwks- > .cTzdmBsj0u8-:not(.sqoqMrIC9GY-) {
@@ -53,13 +53,85 @@
     }
 }
 
-.vmUN9Pgmwks- > ._5aJxP5wMWhs-._8eea1CbdLuQ- {
-    background-color: transparent;
+/* Running-game panel: every column shows Steam's dimmed and blurred screen. */
+.vmUN9Pgmwks- > ._5aJxP5wMWhs- {
+    &._8eea1CbdLuQ-,
+    & .phRmOfd9fks- {
+        background-color: transparent;
+    }
+
+    & .RdBSsYl-aoM- {
+        background: none;
+        border-image: none;
+        border-color: transparent;
+
+        /* Steam's light glow behind the game logo. */
+        &::before {
+            display: none;
+        }
+    }
+
+    & .RdBSsYl-aoM- .IPKWJkwOuVw-:not(.XYpNTpLI-7Q-) {
+        animation: none;
+        transform: none;
+        /* Steam's transform also anchored the current-option bar. */
+        position: relative;
+        /* Steam blends the focused option with the background, which would hide dark text. */
+        mix-blend-mode: normal;
+        color: #fff;
+
+        &.RZzG8v9ESLw- {
+            color: rgb(255 255 255 / 40%);
+        }
+
+        &.bCx-VmWQX-8- {
+            font-weight: 700;
+        }
+
+        & > .Ulsx99PMD-Q- {
+            width: 3px;
+            left: 0;
+            border-radius: 0;
+            background: #fff;
+        }
+
+        &:is(:focus, .gpfocus) {
+            background-color: #fff;
+            color: #0e141b;
+
+            & > .Ulsx99PMD-Q- {
+                background: #0e141b;
+            }
+        }
+    }
+
+    /* Controller layout: headings and secondary text need more contrast without Steam's panel. */
+    & .phRmOfd9fks- .UzTtefQAL4M-,
+    & .phRmOfd9fks- .UzTtefQAL4M- .Xqa6TO4Q140- {
+        color: rgb(255 255 255 / 70%);
+    }
+
+    & .s0dskuURF3c- ._8-gNXj-2et4-:not(.gpfocus) {
+        background-color: rgb(255 255 255 / 15%);
+    }
+}
+
+/*
+ * With a running game this view is as wide as the screen and the menu collapses to 44 px beside
+ * the panel, which Big Picture cannot follow. The menu then paints its own tint, extended behind
+ * the 40 px top bar, except for the corner with the search icon.
+ */
+@media (min-width: 400px) {
+    .vmUN9Pgmwks- > .cTzdmBsj0u8-:not(.sqoqMrIC9GY-) {
+        background-color: rgb(0 0 0 / 70%);
+        box-shadow: 0 -40px rgb(0 0 0 / 70%);
+        clip-path: polygon(44px -40px, 100% -40px, 100% 100%, 0 100%, 0 0, 44px 0);
+    }
 }
 
 /*
  * Big Picture: one full-height tint for the menu, below the top bar's icons.
- * The rest of the screen keeps Steam's own dimming and blur, with or without a running game.
+ * Outside the game, the rest of the screen keeps Steam's own dimming and blur.
  */
 .vqj2C0UU6TI- > ._85W1mzCisHc- > .mV0XPo884B8-::before {
     content: "";
@@ -78,6 +150,11 @@
     transform: none;
 }
 
+/* With a running game, only the search icon's corner. */
+.vqj2C0UU6TI- > ._85W1mzCisHc- > .mV0XPo884B8-._3FEhYVFYlLs-::before {
+    clip-path: inset(0 calc(100% - 44px) calc(100% - 40px) 0);
+}
+
 /*
  * Steam keeps this container at display: none while closed, so opening needs a starting point.
  * Keep these at-rules at the top level: Chromium 126 ignores them when nested in a pseudo-element.
@@ -92,6 +169,11 @@
     .vqj2C0UU6TI- > ._85W1mzCisHc- > .mV0XPo884B8-::before {
         transition-timing-function: step-start;
     }
+}
+
+/* Over the game itself Steam cannot blur the picture: use a solid dark background, top bar included. */
+.vqj2C0UU6TI-:has(> .Atj4xeM5i3U- > .FlexGrowUniversalSearch.ohwv1LXybu8-) > ._85W1mzCisHc-:has(> .mV0XPo884B8-) {
+    background: #040608;
 }
 
 /* Steam makes the top bar opaque over a running game. Restore it after the closing animation. */
