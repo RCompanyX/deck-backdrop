@@ -157,10 +157,11 @@
         transition: none;
     }
 
+    /* List the logo's siblings: under :has(), a bare :not() restyles all of Big Picture. */
     > ._51r-1jKj1wQ-,
     > .B5WZFwiBeeg- > :is(._3h5mo64BjlE-, .D6t0gab-ikM-),
     > .B5WZFwiBeeg- .FdEGsnrrHj4-,
-    > ._9EruAXPiYy4- > :not(.b7oLKTf-hV0-) {
+    > ._9EruAXPiYy4- > :is(.Bsa5BvkVP5Q-, .Z6T9fXc-hak-, .FdEGsnrrHj4-) {
         display: none;
     }
 
