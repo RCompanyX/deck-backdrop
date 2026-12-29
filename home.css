@@ -156,9 +156,13 @@
     visibility: visible;
 }
 
+/* Steam scrolls to 40px above this box, so the top bar's space must be a margin, not padding. */
 .DaA-L7ruhkI- > .tnXUD5b4-eI- {
-    height: 100%;
-    margin-top: 0;
-    padding-top: 40px;
-    box-sizing: border-box;
+    height: calc(100% - 40px);
+    margin-top: 40px;
+}
+
+/* Steam's 20px scroll padding can shift the covers when focus moves between them. */
+.DaA-L7ruhkI-:has(> .Q6pMVWlnU08-) {
+    scroll-padding-bottom: 0;
 }

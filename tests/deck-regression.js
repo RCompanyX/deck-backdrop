@@ -293,6 +293,13 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
             if (!native) {
                 check("home/carousel-position", style(carouselElement, "position"), "static");
                 check("home/carousel-margin", style(carouselElement, "margin-bottom"), footerHidden ? "-84px" : "-42px");
+                // Steam scrolls to 40px above the panel box; that must equal the last scroll position.
+                const panel = find(".DaA-L7ruhkI- > .tnXUD5b4-eI-");
+                if (requireElement("home/panel-scroll-end", panel)) {
+                    const scroller = panel.parentElement;
+                    check("home/panel-scroll-end", rounded(rect(panel).top + scroller.scrollTop - 40),
+                        scroller.scrollHeight - scroller.clientHeight, 1);
+                }
                 const divider = find(".raCwrRi6010-", carouselElement);
                 if (divider) {
                     check("home/running-divider-hidden", style(divider, "display"), "none");
