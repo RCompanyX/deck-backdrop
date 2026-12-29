@@ -1,0 +1,116 @@
+/*
+ * Quick Access: near-black panel, white focus, and white controls.
+ * The panel is solid because content scrolls under the sticky title.
+ */
+.QC-urYkMmYw- {
+    /* The Steam menu's tone over a running game: 70% black over #040608. */
+    --steam-deck-theme-quick-panel: #010202;
+    --steam-deck-theme-quick-ink: #0e141b;
+    background: var(--steam-deck-theme-quick-panel);
+
+    & .fWRX0yh9hj0-,
+    & .ldDpFgRYF7Q-,
+    & .BIeyjH0P840- {
+        background-color: var(--steam-deck-theme-quick-panel);
+    }
+
+    /* Steam fades scrolled content around the title with a shadow in the panel color. */
+    & .ldDpFgRYF7Q- {
+        box-shadow: 0 0 7px 12px var(--steam-deck-theme-quick-panel);
+    }
+
+    & .fWRX0yh9hj0-::before {
+        display: none;
+    }
+}
+
+/* Tabs: a thin bar marks the open tab. Keep Steam's green alert state. */
+.QC-urYkMmYw- .TjZx2D7-FNc-:not(.gmqvVUzQ-RM-) {
+    position: relative;
+    animation: none;
+    color: rgb(255 255 255 / 70%);
+
+    &.B6ml0O2d8aA- {
+        background: transparent;
+        color: #fff;
+    }
+
+    &.B6ml0O2d8aA-::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 3px;
+        height: 24px;
+        translate: 0 -50%;
+        background: currentColor;
+    }
+
+    &.gpfocus {
+        background: #fff;
+        color: var(--steam-deck-theme-quick-ink);
+    }
+}
+
+/* Controls at rest. */
+.QC-urYkMmYw- {
+    & .SliderTrack {
+        --left-track-color: #fff;
+        background-color: rgb(255 255 255 / 28%);
+    }
+
+    & .mF7P-GaWW84- {
+        background: rgb(255 255 255 / 28%);
+
+        &::before {
+            background: #fff;
+        }
+    }
+
+    & [aria-checked="true"] > .MGJwtg4H5Gw- {
+        background: var(--steam-deck-theme-quick-ink);
+    }
+}
+
+/* Focused rows. Rows with their own button keep Steam's gray, because the focused button is white. */
+.QC-urYkMmYw- .kwxrGJQL5-4-.ypXE1Kh2LZY-:is(.gpfocus, .gpfocuswithin):not(:has(button, .DialogButton, .DialogDropDown)) {
+    /* Steam paints focus with an animation, which would override the background. */
+    animation: none;
+    background: #fff;
+    color: var(--steam-deck-theme-quick-ink);
+
+    &.tZJ0p3KkoMw- {
+        color: rgb(14 20 27 / 55%);
+    }
+
+    & * {
+        color: inherit;
+    }
+
+    & .SliderTrack {
+        --left-track-color: var(--steam-deck-theme-quick-ink);
+        background-color: rgb(14 20 27 / 25%);
+    }
+
+    & .SliderHandle {
+        background: var(--steam-deck-theme-quick-ink);
+    }
+
+    & .mF7P-GaWW84- {
+        background: rgb(14 20 27 / 35%);
+
+        &::before {
+            background: var(--steam-deck-theme-quick-ink);
+        }
+    }
+
+    & [aria-checked] > .MGJwtg4H5Gw- {
+        background: #fff;
+        border-color: transparent;
+    }
+
+    /* Steam's gray halo around the focused switch. */
+    & .afIqIzaVohw-::after {
+        display: none;
+    }
+}

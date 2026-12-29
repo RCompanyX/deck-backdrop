@@ -32,6 +32,7 @@ COVERAGE = {
     "Top bar: hide active voice chat": "home",
     "Top bar: hide account avatar": "home",
     "Steam menu: style": "steam",
+    "Quick Access: style": "quick",
     "General: hide bottom bar": "home, details, steam, quick, shared",
     "General: volume indicator": "volume",
 }
@@ -121,6 +122,7 @@ def manifest_checks(manifest, css):
     patch_targets = {
         "hide-footer.css": known_targets,
         "steam-menu.css": {"bigpicture", "MainMenu.*"},
+        "quick-access.css": {"QuickAccess.*"},
     }
 
     def valid_targets(targets):

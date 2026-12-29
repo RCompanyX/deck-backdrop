@@ -9,7 +9,7 @@ Development reference for the theme’s screens, behavior, CSS Loader settings, 
 | Home | Customized; see `theme.json` for the current theme version. |
 | Game details | Initial view customized. |
 | Steam menu | Minimal panel, focus, and current-section styling; also covered by the bottom-bar setting. |
-| Quick Access | Included in the bottom-bar setting; full inventory pending. |
+| Quick Access | Minimal panel, tab, and control styling; also covered by the bottom-bar setting. Full inventory pending. |
 | Library and dialogs | Shared Steam footer covered by the bottom-bar setting. |
 | Notifications | Unchanged. |
 | Volume indicator | Minimal bar in Big Picture. |
@@ -52,6 +52,13 @@ Development reference for the theme’s screens, behavior, CSS Loader settings, 
 - **Focus and current section:** The focused row is white with dark text and icon, like the main button in game details. The current section has bold text and a 3 × 24 CSS px bar on the left, white at rest and dark on focus. Rows no longer grow 10% when focused or current. Rows restricted by parental controls stay dimmed.
 - **Implementation:** The menu is a separate view painted above the top bar, so extending it upward would dim the icons, and splitting the tint between both views leaves a seam while they move. Big Picture therefore paints the whole tint in the container that holds the menu, below the bar, and the menu’s own backgrounds are transparent. With a running game the menu view is as wide as the screen and the menu collapses from 240 to 44 px beside the panel, which Big Picture cannot detect. In that layout (`min-width: 400px`) the menu paints its own tint, with a shadow covering the 40 px behind the top bar, and Big Picture only paints the 44 × 40 px corner under the search icon. Steam sets that container to `display: none` while closed, so opening relies on `@starting-style`. Keep that rule and its `@media` at the top level: Chromium 126 ignores at-rules nested inside a pseudo-element. Steam paints focus with an animation, so the stylesheet disables it. Rows use `position: relative` because Steam’s removed transform also anchored the current-section bar. Navigation and focus order are unchanged.
 
+### Quick Access
+
+- **Panel:** Solid near-black (`#010202`), matching the Steam menu’s tone over a running game. It is solid because content scrolls under the sticky title.
+- **Tabs:** The open tab is white with a 3 × 24 CSS px bar on the left; the others are 70% white. The focused tab is white with a dark icon. Steam’s green alert state is unchanged.
+- **Controls:** Slider fills and enabled switches are white at rest. Focused rows turn white with dark text and controls. Rows that contain their own button or dropdown keep Steam’s gray focus, because the focused button is already white.
+- **Implementation:** `quick-access.css` is injected only into `QuickAccess.*`. Steam paints row and tab focus with an animation, so the stylesheet disables it.
+
 ### Volume indicator
 
 - Pressing **Vol +** or **Vol −** shows only the filled portion of Steam’s volume bar. The track is centered horizontally at the top. The fill grows equally to both sides from the center and shrinks back toward it, with a 150 ms ease-out width transition. Reduced motion disables the width transition. The popup background, shadow, unfilled track, speaker icon, and output-device label are hidden. At zero volume the fill has zero width. Steam retains the indicator’s vertical offset, show/hide timing, and volume handling.
@@ -74,16 +81,18 @@ Development reference for the theme’s screens, behavior, CSS Loader settings, 
 | **Top bar: hide active voice chat** | Off | Off / On. Hides the voice chat indicator in the shared top bar when Steam shows it. |
 | **Top bar: hide account avatar** | Off | Off / On. Hides the account shortcut in the shared top bar. |
 | **Steam menu: style** | Minimal | Original keeps Steam’s menu; Minimal applies the translucent panel, white focus, and current-section bar. Injected into the Steam menu and Big Picture. |
+| **Quick Access: style** | Minimal | Original keeps Steam’s panel; Minimal applies the near-black panel, white focus, open-tab bar, and white controls. Injected into Quick Access only. |
 | **General: hide bottom bar** | Off | Removes Steam’s shared controller and keyboard hint footer from the layout. The stylesheet is injected into Big Picture, the Steam menu, and Quick Access. Inline hints are preserved. On Home and in game details, the carousel or action row moves into the freed space. The Steam side menu, its running-game panel (logo, Resume, and Controller Settings), and the Big Picture container that sizes Quick Access reclaim the 40 px bottom reservation. Quick Access retains Steam’s embedded and keyboard-open layouts. The focused Home cover sits about 9 CSS px from the bottom edge. |
 | **General: volume indicator** | Minimal (`#1a9fff`) | Original restores Steam’s popup. Minimal shows just the fill; **Bar color** sets `--steam-deck-theme-volume-color`. |
 
-The exact English labels and values are in [`theme.json`](theme.json). Names start with the area they affect (`Home:`, `Details:`, `Top bar:`, `Steam menu:`, or `General:`), and the manifest keeps each group together because CSS Loader lists settings in that order. CSS Loader stores choices by setting name: after a rename, existing installations and saved profiles need their options reselected.
+The exact English labels and values are in [`theme.json`](theme.json). Names start with the area they affect (`Home:`, `Details:`, `Top bar:`, `Steam menu:`, `Quick Access:`, or `General:`), and the manifest keeps each group together because CSS Loader lists settings in that order. CSS Loader stores choices by setting name: after a rename, existing installations and saved profiles need their options reselected.
 
 The manifest uses CSS Loader v8 format and the `System-Wide` catalog target. The target does not determine injection; `inject` and `patches` still define the affected CEF tabs. Theme-owned CSS variables use the `--steam-deck-theme-` prefix; Steam variables keep their native names. The prefix change does not rename saved setting labels, choices, or color picker components.
 
 ## Steam Deck verification
 
 - Home panel scroll: the user reported that **Down** from the carousel stopped partway. CEF measured 494 of 534 CSS px, with or without the running-game divider rules. After changing the panel’s top padding to a margin and reloading CSS Loader, simulated keys reached 534 on every **Down** and 0 on every return to the carousel, from the wide cover and narrow covers, in the 854 × 534 viewport with the footer hidden. The user then confirmed the fix on the Deck. Touchscreen, visible footer, and external display checks remain pending.
+- Quick Access style: after a CSS Loader reload, CEF confirmed the installed stylesheet and the near-black panel color with Quick Access closed. The runner’s Quick Access scene was blocked because the panel was closed. Tabs, focused rows, toggles, sliders, switching to Original, physical controller, touchscreen, and external display checks remain pending.
 - Running-game divider: with a game running, temporary CEF testing in the 854 × 534 viewport reduced the gap after the focused wide cover from 35.7 to 13.7 CSS px. Simulated focus reached the last game cover and returned without clipping. After a CSS Loader reload, CEF confirmed the hidden divider and the 13.7 CSS px gap, and the installed Home runner reported no failures. Physical controller, touchscreen, external display, and starting or closing a game while on Home remain pending.
 - Wide cover gap: temporary CEF testing with **Top bar: hide search** and **General: hide bottom bar** enabled measured a 10.3 CSS px overlap before moving the narrow cards and a 13.7 CSS px gap after. The user confirmed the issue was resolved with the updated installation. An installed CEF run passed its available Home checks, but the wide cover did not have focus during that run, so the gap was not measured again.
 - Wide cover focus: a CSS Loader reload verified the stacking rule but the wide cover still had only 7 CSS px of native focus depth and did not overlap its neighbor. A temporary CEF test with 15 CSS px depth measured about 10 CSS px of overlap, confirmed that the wide cover paints on top, and kept the left and bottom gaps near 10 and 8 CSS px with **Top bar: hide search** and **General: hide bottom bar** enabled. Reload and physical controller checks for the depth change remain pending.
@@ -150,6 +159,7 @@ The manifest uses CSS Loader v8 format and the `System-Wide` catalog target. The
 - `main-button-*.css`: Optional background and text/icon overrides for the primary game-details button in every state, including dimmed waiting states.
 - [`volume-indicator.css`](volume-indicator.css): Big Picture-only popup styling; sets Steam’s native slider fill color and preserves its width calculation.
 - [`steam-menu.css`](steam-menu.css): Optional Steam menu styling. `MainMenu.*` receives the row styles; Big Picture receives the panel tint.
+- [`quick-access.css`](quick-access.css): Optional Quick Access styling, injected only into `QuickAccess.*`.
 - [`hide-footer.css`](hide-footer.css): Removes Steam’s shared footer, gives its reserved space back to the Steam side menu, the running-game panel, and Quick Access, and repositions the Home carousel and game-details action row. The running-game panel uses a local `--gamepadui-current-footer-height` override for its native height and bottom-margin calculations.
 - `hide-home-*.css`: One stylesheet per top-bar checkbox. Most hide a direct child of the shared Big Picture header with `display: none`. The search stylesheet hides the unfocused input with opacity, keeping it focusable and the left icon visible. Steam’s `.gpfocuswithin` class and CSS `:focus-within` on the header each reveal the input.
 - [`theme.json`](theme.json): Theme version, stylesheets, and CSS Loader settings.

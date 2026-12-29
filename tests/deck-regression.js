@@ -597,6 +597,12 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
         const content = find(quickContent);
         if (requireElement("quick/content", visible(content) && content, true)) {
             if (installed) observe("quick/content-layout", `${rounded(rect(content).bottom)} CSS px from viewport top.`);
+            if (installed) {
+                const minimal = profile === "current" ? hasFile("quick-access.css", "background")
+                    : !native && profile !== "original";
+                fileState("quick/style", "quick-access.css", minimal, "background");
+                if (minimal) computed("quick/panel", ".QC-urYkMmYw-", "background-color", "rgb(1, 2, 2)");
+            }
             if (installed && footerHidden && scene === "quick") {
                 check("quick/content-padding", style(content, "padding-bottom"), "0px");
                 computed("quick/last-section-margin", quickLast, "margin-block-end", "0px");
