@@ -52,19 +52,17 @@
     margin-block-end: calc(-16px - var(--steam-deck-theme-home-grid-padding));
 }
 
-/* Make room for the wide cover without changing Steam's carousel layout. */
-.Q6pMVWlnU08- .eOVDqb2TKgI- .UkS643S252c-:not(.Q3LQtVW-hN0-) {
-    left: 0;
-}
-
-.Q6pMVWlnU08- .eOVDqb2TKgI-:has(.UkS643S252c-.Q3LQtVW-hN0-:focus-within)
-    .UkS643S252c-:not(.Q3LQtVW-hN0-) {
-    left: 24px;
+/*
+ * Make room for the wide cover, which Steam always places first. Match cells by position:
+ * :has() and an animated left add about 30 ms of style and layout work per move on Home.
+ */
+.Q6pMVWlnU08- .eOVDqb2TKgI- [aria-posinset="1"]:focus-within ~ [role="listitem"] .UkS643S252c-:not(.Q3LQtVW-hN0-) {
+    translate: 24px 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .Q6pMVWlnU08- .eOVDqb2TKgI- .UkS643S252c-:not(.Q3LQtVW-hN0-) {
-        transition: left 300ms cubic-bezier(0.16, 0.86, 0.43, 0.99);
+        transition: translate 300ms cubic-bezier(0.16, 0.86, 0.43, 0.99);
     }
 }
 
