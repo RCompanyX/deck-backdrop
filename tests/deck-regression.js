@@ -293,6 +293,14 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
             if (!native) {
                 check("home/carousel-position", style(carouselElement, "position"), "static");
                 check("home/carousel-margin", style(carouselElement, "margin-bottom"), footerHidden ? "-84px" : "-42px");
+                const divider = find(".raCwrRi6010-", carouselElement);
+                if (divider) {
+                    check("home/running-divider-hidden", style(divider, "display"), "none");
+                    const cell = divider.parentElement;
+                    check("home/running-divider-space", rounded(rect(cell.nextElementSibling).left - rect(cell).left), 0, 1);
+                } else {
+                    report("N/A", "home/running-divider-hidden", "Steam adds the divider only with a running game.");
+                }
                 computed("home/inactive-details-hidden", `${carousel} :is(.xtBr-L5Owus-, .bxuznikjijI-, ._42qC-aV-Q5I-)`,
                     "visibility", "hidden");
                 const full = profile === "current" ? hasFile(fullFile, "mask-image") : profileOption("Home: full-screen background", "No") === "Yes";

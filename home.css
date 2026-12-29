@@ -68,6 +68,15 @@
     }
 }
 
+/* With a running game, Steam adds a 22px cell with a divider after the wide cover. */
+.Q6pMVWlnU08- .eOVDqb2TKgI- .raCwrRi6010- {
+    display: none;
+}
+
+.Q6pMVWlnU08- .eOVDqb2TKgI- [role="listitem"]:has(> .raCwrRi6010-) ~ [role="listitem"] {
+    margin-left: -22px;
+}
+
 /* Raise the wide card as a unit so the neighboring cover cannot hide its focus animation. */
 .Q6pMVWlnU08- .UkS643S252c-.Q3LQtVW-hN0-:focus-within {
     z-index: 1;
