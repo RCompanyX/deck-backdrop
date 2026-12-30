@@ -4,6 +4,14 @@ Deck Backdrop is my personal take on the Steam Deck interface. I made it around 
 
 This is an unofficial theme for Steam Deck.
 
+![Moving between covers on Home, opening a game's details, and going back](docs/demo.webp)
+
+| Home | Game details |
+| --- | --- |
+| ![Home with the covers at the bottom and the selected game's artwork behind them](docs/home.png) | ![Game details with full-screen artwork and the action row at the bottom](docs/game-details.png) |
+
+Recorded on a Steam Deck with some top bar elements and the footer hidden. The numbered artwork, game titles, and play times are placeholders.
+
 ## Features
 
 - A customized Home screen and game details view.
