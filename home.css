@@ -69,6 +69,18 @@
 }
 
 /*
+ * A focused narrow cover grows 5.3% (2.65% per side). Shift it by one side and the following covers
+ * by both, which keeps the gap on each side without selecting the previous covers through :has().
+ */
+.Q6pMVWlnU08- .eOVDqb2TKgI- [role="listitem"].Focusable:focus-within .UkS643S252c-:not(.Q3LQtVW-hN0-) {
+    translate: 2.65% 0;
+}
+
+.Q6pMVWlnU08- .eOVDqb2TKgI- [role="listitem"].Focusable:focus-within ~ [role="listitem"] .UkS643S252c-:not(.Q3LQtVW-hN0-) {
+    translate: 5.3% 0;
+}
+
+/*
  * Make room for the wide cover, which Steam always places first. Match cells by position:
  * :has() and an animated left add about 30 ms of style and layout work per move on Home.
  * On touch, Steam drops Focusable and the enlargement but the cover keeps browser focus.
