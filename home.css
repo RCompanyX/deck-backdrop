@@ -172,6 +172,40 @@
     visibility: visible;
 }
 
+/*
+ * Steam moves focus to the next screen about 100 ms before Home has faded out. Delay every change
+ * past that 200 ms fade so the focused cover does not shrink and the row does not close its gap.
+ * List the elements: a universal selector here would restyle the whole view on every navigation.
+ */
+.BS2rS1FpgMA- .Q6pMVWlnU08- .eOVDqb2TKgI- :is(.UkS643S252c-, ._8yMpZzQWXLQ-, .bxuznikjijI-, .t6zEpkXPr10-, ._7binBMtXv2E-,
+    .NbIMWHffcxM-, .ZZkmNwpwp2o-, .wClSnbWsCHk-, .mD402PM9LNI-, .fm-HkOElLLc-) {
+    transition: all 0s 1s allow-discrete;
+}
+
+/*
+ * On return, focus reaches the cover while Home is still invisible, so place everything at once instead
+ * of animating it into view. Steam keeps its entering class for seconds; this lasts only as long as its fade.
+ */
+.Q6pMVWlnU08- {
+    animation: steam-deck-theme-home-enter 800ms step-end;
+}
+
+@keyframes steam-deck-theme-home-enter {
+    from, to {
+        --steam-deck-theme-home-entering: 1;
+    }
+}
+
+@container style(--steam-deck-theme-home-entering: 1) {
+    .BasicUI .Q6pMVWlnU08- .eOVDqb2TKgI- :is(.UkS643S252c-, ._8yMpZzQWXLQ-.Focusable) {
+        transition: none;
+    }
+
+    .Q6pMVWlnU08- .UkS643S252c-:focus-within .bxuznikjijI- .wClSnbWsCHk- {
+        animation-duration: 0s;
+    }
+}
+
 /* Steam scrolls to 40px above this box, so the top bar's space must be a margin, not padding. */
 .DaA-L7ruhkI- > .tnXUD5b4-eI- {
     height: calc(100% - 40px);
