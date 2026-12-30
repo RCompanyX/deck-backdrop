@@ -2,7 +2,7 @@
 
 Deck Backdrop is my personal take on the Steam Deck interface. I made it around my own tastes and how I’d like the Deck to look and feel. It’s entirely subjective: I like giving game artwork more room, putting the covers and main actions near the bottom, and keeping the extra controls out of the way when I don’t need them.
 
-This is an unofficial theme for Steam Deck.
+This is an unofficial theme for Steam Deck, not affiliated with or endorsed by Valve.
 
 ![Moving between covers on Home, opening a game's details, and going back](docs/demo.webp)
 
