@@ -1,0 +1,46 @@
+/*
+ * Steam gives the library card no background, so the last game's artwork stays on screen. Fade in
+ * a wall of blank covers over it while the card is focused.
+ */
+.Q6pMVWlnU08- .Ii-H-52Dzjw-::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cpattern id='p' width='396' height='384' patternUnits='userSpaceOnUse' patternTransform='rotate(-12)' fill='%23aebfd6'%3E%3Crect x='6' y='6' width='120' height='180' rx='7' fill-opacity='.13'/%3E%3Crect x='6' y='198' width='120' height='180' rx='7' fill-opacity='.06'/%3E%3Crect x='138' y='-90' width='120' height='180' rx='7' fill-opacity='.05'/%3E%3Crect x='138' y='102' width='120' height='180' rx='7' fill-opacity='.1'/%3E%3Crect x='138' y='294' width='120' height='180' rx='7' fill-opacity='.05'/%3E%3Crect x='270' y='-26' width='120' height='180' rx='7' fill-opacity='.08'/%3E%3Crect x='270' y='166' width='120' height='180' rx='7' fill-opacity='.14'/%3E%3Crect x='270' y='358' width='120' height='180' rx='7' fill-opacity='.08'/%3E%3C/pattern%3E%3Crect width='100%25' height='100%25' fill='url(%23p)'/%3E%3C/svg%3E"),
+        linear-gradient(160deg, #1c232e, #0a0d12);
+}
+
+.Q6pMVWlnU08-:has(.vBiGF8lDUsk-:focus-within) .Ii-H-52Dzjw-::after {
+    opacity: 1;
+}
+
+/* Hide the artwork once covered: while Home scales, a strip of it shows past the wall's right edge. */
+.Q6pMVWlnU08-:has(.vBiGF8lDUsk-:focus-within) .Ii-H-52Dzjw- > .PNqI-7IfIqw- {
+    visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .Q6pMVWlnU08- .Ii-H-52Dzjw-::after {
+        transition: opacity 300ms;
+    }
+
+    /* Visibility stays on for the whole transition in both directions. */
+    .Q6pMVWlnU08- .Ii-H-52Dzjw- > .PNqI-7IfIqw- {
+        transition: visibility 300ms;
+    }
+}
+
+/* Hold it while Home fades out and show it at once on return, like the covers in home.css. */
+.BS2rS1FpgMA- .Q6pMVWlnU08- .Ii-H-52Dzjw-::after,
+.BS2rS1FpgMA- .Q6pMVWlnU08- .Ii-H-52Dzjw- > .PNqI-7IfIqw- {
+    transition: all 0s 1s;
+}
+
+@container style(--steam-deck-theme-home-entering: 1) {
+    .Q6pMVWlnU08- .Ii-H-52Dzjw-::after,
+    .Q6pMVWlnU08- .Ii-H-52Dzjw- > .PNqI-7IfIqw- {
+        transition: none;
+    }
+}

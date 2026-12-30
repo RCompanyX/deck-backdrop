@@ -20,6 +20,7 @@ STATUSES = ("PASS", "FAIL", "BLOCKED", "PENDING", "N/A")
 COVERAGE = {
     "Home: background position": "home",
     "Home: full-screen background": "home",
+    "Home: library background": "home",
     "Details: action row transparency": "details",
     "Details: button background color": "details",
     "Details: button text and icon color": "details",

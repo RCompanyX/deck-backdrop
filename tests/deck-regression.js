@@ -346,6 +346,13 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
                     "visibility", "hidden");
                 const full = profile === "current" ? hasFile(fullFile, "mask-image") : profileOption("Home: full-screen background", "No") === "Yes";
                 fileState("home/fullscreen", fullFile, full, "mask-image");
+                const libraryFile = "home-library-background.css";
+                const covers = profile === "current" ? hasFile(libraryFile)
+                    : profileOption("Home: library background") === "Covers";
+                fileState("home/library-background", libraryFile, covers);
+                if (covers && requireElement("home/library-background-hidden", find(artwork))) {
+                    check("home/library-background-hidden", getComputedStyle(find(artwork), "::after").opacity, "0");
+                }
                 if (image && profile !== "current") {
                     check("home/background-position", style(image, "object-position"),
                         positionValues[profileOption("Home: background position", "Top")]);
