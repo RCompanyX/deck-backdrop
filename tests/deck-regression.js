@@ -251,6 +251,17 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
             const worst = gaps.reduce((a, b) => Math.abs(b - 8) > Math.abs(a - 8) ? b : a);
             check("home/cover-spacing", worst, 8, 0.5);
         }
+        const library = find(`${carousel} .vBiGF8lDUsk-`);
+        if (library) {
+            const cell = library.closest('[role="listitem"]');
+            check("home/library-card-width", rounded(rect(library).width - rect(cell).width), 0, 1);
+            check("home/library-card-end", rounded(rect(cell.parentElement).right - rect(library).right), 10, 1);
+            // Steam restores the scroll position from the row's width; any extra makes it jump on return.
+            const row = cell.parentElement;
+            check("home/library-row-length", row.parentElement.scrollWidth - row.offsetWidth, 0, 1);
+        } else {
+            report("N/A", "home/library-card-width", "Steam shows no library card.");
+        }
         // Touch removes the enlargement but not browser focus; the wide cover must return to its place.
         if (wideFocused && !enlarged) check("home/wide-cover-touch-offset", style(focused, "translate"), "none");
     };

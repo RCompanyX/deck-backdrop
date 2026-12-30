@@ -1,6 +1,6 @@
 /* Match the clock's native right inset and the visible leading icon's left edge. */
 .Q6pMVWlnU08- .eOVDqb2TKgI- {
-    padding-inline-start: 10px;
+    --steam-deck-theme-home-row-inset: 10px;
 }
 
 /* Keep the wide cover aligned when Steam enlarges it on focus; touch removes Focusable and the enlargement. */

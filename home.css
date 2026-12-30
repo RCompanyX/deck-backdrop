@@ -81,6 +81,40 @@
 }
 
 /*
+ * Stretch the library card to the end of the row, 10px from the edge like the clock. Keep both insets
+ * inside the width Steam sets for the row: it restores its scroll position from that width on return,
+ * so a longer row would jump when the card regains focus.
+ */
+.Q6pMVWlnU08- .eOVDqb2TKgI- {
+    padding-inline: 0;
+}
+
+.Q6pMVWlnU08- .eOVDqb2TKgI- > .ReactVirtualized__Grid__innerScrollContainer {
+    box-sizing: border-box;
+    padding-inline: var(--steam-deck-theme-home-row-inset, 2.8vw) 10px; /* Steam's own left inset is 2.8vw. */
+}
+
+.Q6pMVWlnU08- .eOVDqb2TKgI- [role="listitem"]:last-child {
+    flex: 1 1 auto;
+    margin-inline-end: 0;
+}
+
+/* Trim the card's left side instead of moving it, so its right edge stays put beside a focused cover. */
+.Q6pMVWlnU08- .eOVDqb2TKgI- .vBiGF8lDUsk-.UkS643S252c- {
+    width: 100% !important; /* Steam sets the cover width inline. */
+    translate: none !important;
+    clip-path: inset(-10px); /* Leaves room for the outline. */
+}
+
+.Q6pMVWlnU08- .eOVDqb2TKgI- [role="listitem"].Focusable:focus-within ~ [role="listitem"] .vBiGF8lDUsk-.UkS643S252c- {
+    clip-path: inset(0 0 0 7px); /* 5.3% of a narrow cover. */
+}
+
+.Q6pMVWlnU08- .eOVDqb2TKgI- [aria-posinset="1"].Focusable:focus-within ~ [role="listitem"] .vBiGF8lDUsk-.UkS643S252c- {
+    clip-path: inset(0 0 0 24px);
+}
+
+/*
  * Make room for the wide cover, which Steam always places first. Match cells by position:
  * :has() and an animated left add about 30 ms of style and layout work per move on Home.
  * On touch, Steam drops Focusable and the enlargement but the cover keeps browser focus.
@@ -91,7 +125,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .Q6pMVWlnU08- .eOVDqb2TKgI- .UkS643S252c-:not(.Q3LQtVW-hN0-) {
-        transition: translate 300ms cubic-bezier(0.16, 0.86, 0.43, 0.99);
+        transition: 300ms cubic-bezier(0.16, 0.86, 0.43, 0.99);
+        transition-property: translate, clip-path;
     }
 }
 
@@ -215,6 +250,26 @@
 
     .Q6pMVWlnU08- .UkS643S252c-:focus-within .bxuznikjijI- .wClSnbWsCHk- {
         animation-duration: 0s;
+    }
+
+    /* Stands in for Steam's focus ring, hidden below; same outline. */
+    .Q6pMVWlnU08- .eOVDqb2TKgI- .vBiGF8lDUsk-:focus {
+        outline: 2px solid rgb(255 255 255 / 60%);
+        outline-offset: 2px;
+    }
+}
+
+/*
+ * Steam draws the library card's ring in a separate layer and applies Home's entrance scale to it twice,
+ * so it starts beside the card and slides into place. Hide that layer until the entrance ends.
+ */
+.DaA-L7ruhkI-:has(> .Q6pMVWlnU08-) > ._-5HDHEcJvzI- {
+    animation: steam-deck-theme-home-ring-enter 800ms step-end;
+}
+
+@keyframes steam-deck-theme-home-ring-enter {
+    from, to {
+        visibility: hidden;
     }
 }
 
