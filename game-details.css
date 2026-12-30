@@ -31,7 +31,11 @@
     max-height: min(120px, 22vh);
 }
 
-/* The game details logo and actions return together when launch closes. */
+/*
+ * The game details logo and actions return together when a launch is cancelled.
+ * Steam closes the launch screen the same way when the game starts; only the Play button's class,
+ * restored about 50 ms after cancelling, tells them apart.
+ */
 .BasicUI .aqfOaplliDM- > .tBc3IiNaaho- .hNHwGI-JZlg-.Y8NCjbBXuK4- {
     opacity: 1;
     transform: none;
@@ -39,12 +43,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .BasicUI:has(.aqfOaplliDM- > .tBc3IiNaaho- .i9KcRmbfbvg-.Y8NCjbBXuK4-)
+    .BasicUI:has(.aqfOaplliDM- > .tBc3IiNaaho- .i9KcRmbfbvg-.Y8NCjbBXuK4-):has(.XzQVNZx-stM- .-hiWGIFEsJs-.ylRSLFomuFU-)
         > .vqj2C0UU6TI- > .Atj4xeM5i3U- > .FlexGrowUniversalSearch {
         animation: details-top-bar-return var(--steam-deck-theme-details-motion-duration) cubic-bezier(0, 0, 0.1, 1) both;
     }
 
-    .BasicUI .aqfOaplliDM-:has(> .tBc3IiNaaho- .i9KcRmbfbvg-.Y8NCjbBXuK4-) {
+    .BasicUI .aqfOaplliDM-:has(> .tBc3IiNaaho- .i9KcRmbfbvg-.Y8NCjbBXuK4-):has(.XzQVNZx-stM- .-hiWGIFEsJs-.ylRSLFomuFU-) {
         > .tBc3IiNaaho- .hNHwGI-JZlg-,
         > .tDK2Pg6-zpk- .XzQVNZx-stM- {
             animation: details-return var(--steam-deck-theme-details-motion-duration) cubic-bezier(0, 0, 0.1, 1) both;
@@ -99,10 +103,22 @@
     }
 }
 
-/* Native launch screen: keep its actions when Steam offers to skip shader processing. */
-.BasicUI:has(.TMbLxXO0hoY-:not(.R2k41sCacAw-, .oEgC49UpFYE-, .w9aZ6l4jYak-) > ._9EruAXPiYy4- > .b7oLKTf-hV0- img):not(:has(.TMbLxXO0hoY- .B-LnKbLKnNg-)) {
+/*
+ * Native launch screen: keep its actions when Steam offers to skip shader processing.
+ * While it closes, hold the centered logo unless the Play button is back (launch cancelled).
+ */
+.BasicUI:has(.TMbLxXO0hoY- > ._9EruAXPiYy4- > .b7oLKTf-hV0- img):not(:has(.TMbLxXO0hoY- .B-LnKbLKnNg-)):is(
+    :has(.TMbLxXO0hoY-:not(.R2k41sCacAw-, .oEgC49UpFYE-, .w9aZ6l4jYak-)),
+    :has(.XzQVNZx-stM- .-hiWGIFEsJs-:not(.ylRSLFomuFU-))
+) {
+    .TMbLxXO0hoY-:is(.R2k41sCacAw-, .oEgC49UpFYE-, .w9aZ6l4jYak-) {
+        opacity: 1;
+        transition: none;
+    }
+
     > .vqj2C0UU6TI- > ._7byyHZsSfW4-,
     > .vqj2C0UU6TI- > .Atj4xeM5i3U- > .FlexGrowUniversalSearch,
+    .aqfOaplliDM- > .tBc3IiNaaho- .hNHwGI-JZlg-.Y8NCjbBXuK4-,
     .aqfOaplliDM- > .tDK2Pg6-zpk- .XzQVNZx-stM- {
         visibility: hidden;
     }
@@ -151,7 +167,7 @@
         transition: none;
     }
 
-    /* On cancellation, hide the launch logo immediately as game details return. */
+    /* On cancellation, hide the launch logo immediately as game details return; a starting game overrides this above. */
     &:is(.R2k41sCacAw-, .oEgC49UpFYE-, .w9aZ6l4jYak-) {
         opacity: 0;
         transition: none;
