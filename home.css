@@ -55,8 +55,9 @@
 /*
  * Make room for the wide cover, which Steam always places first. Match cells by position:
  * :has() and an animated left add about 30 ms of style and layout work per move on Home.
+ * On touch, Steam drops Focusable and the enlargement but the cover keeps browser focus.
  */
-.Q6pMVWlnU08- .eOVDqb2TKgI- [aria-posinset="1"]:focus-within ~ [role="listitem"] .UkS643S252c-:not(.Q3LQtVW-hN0-) {
+.Q6pMVWlnU08- .eOVDqb2TKgI- [aria-posinset="1"].Focusable:focus-within ~ [role="listitem"] .UkS643S252c-:not(.Q3LQtVW-hN0-) {
     translate: 24px 0;
 }
 

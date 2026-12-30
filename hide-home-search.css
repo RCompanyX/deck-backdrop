@@ -3,8 +3,8 @@
     padding-inline-start: 10px;
 }
 
-/* Keep the wide cover aligned when Steam enlarges it on focus. */
-.Q6pMVWlnU08- .UkS643S252c-.Q3LQtVW-hN0-:focus-within {
+/* Keep the wide cover aligned when Steam enlarges it on focus; touch removes Focusable and the enlargement. */
+.Q6pMVWlnU08- .UkS643S252c-.Q3LQtVW-hN0-.Focusable:focus-within {
     translate: 11px 0;
 }
 
