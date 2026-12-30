@@ -53,6 +53,22 @@
 }
 
 /*
+ * Reduce Steam's 12px gap between covers to 8px. Its script positions each cell inline.
+ * ponytail: Steam still scrolls to its own positions, so focus drifts 4px left per cover; it also
+ * needs every cell mounted (Steam mounts about 20 on each side). Offset cells by index if that changes.
+ */
+.Q6pMVWlnU08- .eOVDqb2TKgI- > .ReactVirtualized__Grid__innerScrollContainer {
+    display: flex;
+}
+
+.Q6pMVWlnU08- .eOVDqb2TKgI- [role="listitem"] {
+    position: relative !important;
+    left: 0 !important;
+    flex: none;
+    margin-inline-end: -4px;
+}
+
+/*
  * Make room for the wide cover, which Steam always places first. Match cells by position:
  * :has() and an animated left add about 30 ms of style and layout work per move on Home.
  * On touch, Steam drops Focusable and the enlargement but the cover keeps browser focus.
@@ -72,8 +88,9 @@
     display: none;
 }
 
-.Q6pMVWlnU08- .eOVDqb2TKgI- [role="listitem"]:has(> .raCwrRi6010-) ~ [role="listitem"] {
-    margin-left: -22px;
+.Q6pMVWlnU08- .eOVDqb2TKgI- [role="listitem"]:has(> .raCwrRi6010-) {
+    width: 0 !important;
+    margin: 0;
 }
 
 /* Raise the wide card as a unit so the neighboring cover cannot hide its focus animation. */
