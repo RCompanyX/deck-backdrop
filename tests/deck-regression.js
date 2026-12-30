@@ -259,6 +259,10 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
             // Steam restores the scroll position from the row's width; any extra makes it jump on return.
             const row = cell.parentElement;
             check("home/library-row-length", row.parentElement.scrollWidth - row.offsetWidth, 0, 1);
+            const ring = find(".DaA-L7ruhkI-:has(> .Q6pMVWlnU08-) > ._-5HDHEcJvzI-");
+            if (requireElement("home/library-ring-layer", ring)) {
+                check("home/library-ring-layer", style(ring, "animation-name"), "steam-deck-theme-home-ring-enter");
+            }
         } else {
             report("N/A", "home/library-card-width", "Steam shows no library card.");
         }
