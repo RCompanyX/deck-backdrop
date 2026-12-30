@@ -6,7 +6,7 @@
     "details-play": "Open an installed game's details at the top, with Play visible.",
     "details-install": "Open an uninstalled game's details at the top, with Install visible.",
     "launch": "Start a game when the runner is armed.",
-    "launch-logo": "Start a game with a logo when the runner is armed. Leave the game running for the next in-game checks.",
+    "launch-logo": "Start a game with a logo from its details when the runner is armed, without cancelling. Leave the game running for the next in-game checks.",
     "launch-no-logo": "Start a game known to have no logo when the runner is armed.",
     "launch-loading": "Reproduce Steam's generic loading screen when the runner is armed.",
     "launch-shaders": "Start a game with shader processing and a skip action when the runner is armed.",
@@ -41,6 +41,7 @@
   "manual": {
     "smoke": [
       ["controller-route", "Controller: Home → game details → Quick Access → back, plus Steam menu. Focus stays visible, Back works and the last menu item remains reachable."],
+      ["home-transition", "With the controller, open a game from the wide cover and from a narrow one, then go back. While Home fades out or in, the focused cover keeps its size and the row does not move. Moving between covers afterwards is still animated."],
       ["launch-cancel", "With the controller, launch a game with a logo and cancel while Steam permits it. The logo, bars and actions appear and return as documented, with no clipping or stuck focus."],
       ["volume-buttons", "Physical volume buttons show the expected indicator; the fill grows and shrinks, and the popup dismisses."],
       ["reload-settings", "CSS Loader shows the expected options. Verify the default and custom settings used in this run remain selected after a reload; verify the appearance follows the saved choices."],
@@ -53,7 +54,7 @@
       ["details-settings", "Check transparency at 0%, 40%, 80% and 100% in CSS Loader. Verify Details button colors in Original and Custom, including rest/focus and icon, on Play, Install, Update, Pause, Resume and Stream when available; check waiting states (Stopping, Launching, queued) use the dimmed design, and the Stop button beside Resume and split-menu controls retain Steam's style. Traverse notices/tabs and return to the action row."],
       ["launch-variants", "Check real logo launch and cancellation, generic loading, no-logo launch and shader skip. Verify art framing, no stray edge, correct bars and native actions where expected. Repeat launch and cancel with reduced motion."],
       ["menu-layouts", "Check Steam menu: style in Original and Minimal, including focus on the current section and every row, over light and dark screens and over a running game. Check Quick Access: style in Original and Minimal, including tabs, toggles and sliders at rest and focused. Check the running-game controller preview, and Quick Access with keyboard open and closed. Reach the final item in Performance, another tab and Controller Settings. Verify both footer states and that inline hints remain usable."],
-      ["touch", "With touch, check the implemented interactions in Home, header/search, details and menus: taps activate the visible target, scrolling remains usable, and artwork or bars do not cover controls."],
+      ["touch", "With touch, check the implemented interactions in Home, header/search, details and menus. Swipe the carousel with the wide cover focused: it returns to its place without a wide gap beside it. Elsewhere, taps activate the visible target, scrolling remains usable, and artwork or bars do not cover controls."],
       ["volume-states", "Check physical volume buttons in the UI and in-game: Original and Minimal, picker color, zero and nonzero levels, centered fill, dismissal and reduced motion."],
       ["persistence", "Reload CSS Loader and restart Steam in Gaming Mode; verify custom selections persist, then switch the tested settings back and verify the corresponding defaults take effect."]
     ]

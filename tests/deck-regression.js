@@ -108,11 +108,11 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
     };
 
     const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
-    const waitFor = async (probe, duration) => {
+    const waitFor = async (probe, duration, interval = 50) => {
         const deadline = performance.now() + duration;
         let element = probe();
         while (!element && performance.now() < deadline) {
-            await delay(50);
+            await delay(interval);
             element = probe();
         }
         return element;
@@ -237,6 +237,24 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
         }
     };
 
+    const checkCoverSpacing = (focused, enlarged) => {
+        const capsules = [...document.querySelectorAll(`${carousel} [role="listitem"] ._8yMpZzQWXLQ-`)];
+        const gaps = capsules.slice(1).map((cover, index) => rounded(rect(cover).left - rect(capsules[index]).right));
+        const wideFocused = focused.matches(".Q3LQtVW-hN0-");
+        // The enlarged wide cover has its own gap, which also depends on the left alignment.
+        const wideGap = wideFocused && enlarged ? gaps.shift() : null;
+        if (wideGap !== null) {
+            if (hasFile("hide-home-search.css")) check("home/wide-cover-gap", wideGap, 9.6, 1);
+            else check("home/wide-cover-gap", wideGap >= 8, true);
+        }
+        if (requireElement("home/cover-spacing", gaps.length, true)) {
+            const worst = gaps.reduce((a, b) => Math.abs(b - 8) > Math.abs(a - 8) ? b : a);
+            check("home/cover-spacing", worst, 8, 0.5);
+        }
+        // Touch removes the enlargement but not browser focus; the wide cover must return to its place.
+        if (wideFocused && !enlarged) check("home/wide-cover-touch-offset", style(focused, "translate"), "none");
+    };
+
     const checkHome = () => {
         const carouselElement = find(carousel);
         if (!requireElement("home/scene", visible(carouselElement) && carouselElement, true)) return;
@@ -255,19 +273,20 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
                 const gap = rounded(bottom - rect(cover).bottom);
                 if (native) observe("home/cover-inset", `${gap} CSS px to footer or viewport edge.`);
                 else {
+                    const enlarged = focused.matches(".Focusable");
+                    checkCoverSpacing(focused, enlarged);
                     if (focused.matches(".Q3LQtVW-hN0-")) {
                         check("home/wide-cover-stacking", style(focused, "z-index"), "1");
                         const capsule = find("._8yMpZzQWXLQ-:focus", focused);
-                        if (requireElement("home/wide-cover-depth", capsule)) {
+                        if (!enlarged) {
+                            report("N/A", "home/wide-cover-depth", "Steam does not enlarge covers after touch input.");
+                        } else if (requireElement("home/wide-cover-depth", capsule)) {
                             check("home/wide-cover-depth",
                                 new DOMMatrix(style(capsule, "transform")).m43, 15, 0.5);
                         }
-                        const nextCover = find(".UkS643S252c-:not(.Q3LQtVW-hN0-) img", carouselElement);
-                        if (requireElement("home/wide-cover-gap", nextCover)) {
-                            check("home/wide-cover-gap", rect(nextCover).left > rect(cover).right, true);
-                        }
                     }
-                    check("home/cover-inset", gap, 9, 4);
+                    // Without the enlargement (touch), the cover ends about 5px higher.
+                    check("home/cover-inset", gap, enlarged ? 9 : 14, 4);
                     const title = find(".mD402PM9LNI-", focused);
                     if (requireElement("home/title", title)) {
                         const titleRect = rect(title);
@@ -432,6 +451,44 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
         checkFooter();
     };
 
+    // Steam closes the launch screen for both a started game and a cancellation; only Play tells them apart.
+    const checkLaunchStart = async (popup, logoSlot) => {
+        const exiting = ".R2k41sCacAw-, .oEgC49UpFYE-, .w9aZ6l4jYak-";
+        const closing = await waitFor(() => !popup.isConnected || popup.matches(exiting), 8000, 10);
+        if (!closing || !popup.isConnected) {
+            report("BLOCKED", "launch/start-hold", closing ? "The closing state was too short to measure."
+                : "The launch screen did not close within 8 seconds.");
+            return;
+        }
+        const problems = new Set();
+        let samples = 0;
+        let cancelled = false;
+        const deadline = performance.now() + 3000;
+        while (popup.isConnected && popup.matches(exiting) && performance.now() < deadline) {
+            const action = find(actions);
+            if (action && find(".-hiWGIFEsJs-.ylRSLFomuFU-", action)) {
+                cancelled = true;
+                break;
+            }
+            if (action) {
+                samples++;
+                const box = rect(logoSlot);
+                const gameLogo = find(`${hero} .hNHwGI-JZlg-`);
+                if (style(popup, "opacity") !== "1") problems.add("centered logo faded");
+                if (Math.abs(midpoint(box) - innerWidth / 2) > 3
+                    || Math.abs(box.top + box.height / 2 - innerHeight / 2) > 3) problems.add("centered logo moved");
+                if (gameLogo && style(gameLogo, "visibility") !== "hidden") problems.add("game-details logo visible");
+                if (style(action, "visibility") !== "hidden") problems.add("action row visible");
+            }
+            await delay(10);
+        }
+        if (cancelled) {
+            report(scene === "launch" ? "N/A" : "BLOCKED", "launch/start-hold", "The launch was cancelled; let the game start.");
+        } else if (requireElement("launch/start-hold", samples, true)) {
+            check("launch/start-hold", [...problems].join(", ") || "held", "held");
+        }
+    };
+
     const checkLaunch = async () => {
         const popup = await waitFor(() => {
             const element = find(launch);
@@ -474,6 +531,7 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
             else checkAppearance();
         }
         if (diagnose) temporary("game-details.css", checkAppearance);
+        if (installed && !native && logoOnly) await checkLaunchStart(popup, logo.closest(".b7oLKTf-hV0-"));
     };
 
     const checkVolume = async () => {

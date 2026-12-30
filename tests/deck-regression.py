@@ -305,7 +305,7 @@ def guided(deck, report, args):
                 if scene == "volume" and variant != "zero":
                     instruction = "Press a physical volume button when the runner is armed (use a nonzero level)."
                 if scene == "launch-logo" and (profile == "native" or variant == "reduced"):
-                    instruction = "Start a game with a logo when the runner is armed."
+                    instruction = "Start a game with a logo when the runner is armed, without cancelling."
                 if variant == "reduced":
                     instruction = f"Enable or keep reduced motion active. {instruction}"
                 transient = scene.startswith("launch") or scene == "volume"

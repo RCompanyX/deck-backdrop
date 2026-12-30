@@ -253,6 +253,12 @@ measure both its own target and its sizing container in Big Picture.
   footer visible to test hide transitions. Temporary results do not verify
   settings in CSS Loader. **Manual** records input, visual checks, and settings
   changes that require an operator.
+- The Home scene measures the spacing between covers and around the focused one. Run it after
+  touch input as well: it then expects the wide cover back in place without the enlargement.
+- The launch scenes with a logo also follow the closing launch screen, for up to 8 seconds, and
+  check that the centered logo holds while game details stay hidden. Let the game start: a
+  cancelled launch blocks `launch-logo`. Opening a game from Home and returning is a manual
+  check, because the runner does not navigate.
 - `FAIL` means an expected result differed; `BLOCKED` means the required target,
   state, or prerequisite was unavailable; `PENDING` means a case was not run;
   `N/A` is used for optional subchecks when Steam omits a conditional element.
@@ -262,6 +268,12 @@ measure both its own target and its sizing container in Big Picture.
 - Generate reports outside the theme directory. Reviewed text-only baselines may
   be copied into `tests/baselines/` for comparison. Keep screenshots, artwork,
   game titles, game identifiers and account data out of the archive.
+
+Validation of the spacing and launch checks on the built-in display (854 × 534 CSS px), with
+theme `0.0.6` installed: Home passed with the wide cover focused, with a narrow cover focused, and
+after a simulated swipe. A real launch passed and a real cancellation was reported as blocked.
+Temporary CSS that undid each fix made the matching check fail. The new manual checks, **Top bar:
+hide search** off, reduced motion, and external displays remain pending.
 
 Before the rename to Deck Backdrop, the corrected runner reported 55 passing checks on the
 installed Home scene in a 1231 × 693 CSS px CEF viewport. It detected the
