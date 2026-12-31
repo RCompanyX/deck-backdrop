@@ -313,8 +313,8 @@ buttons, external display and physical input remain pending.
 
 The README shows `docs/demo.webp` (animation) and one still per screen. They are recordings of the
 real theme on a Deck, with fictional games swapped in through CEF. Record them again when a change
-is visible in them, and add a still when a new screen is finished. Quick Access is left out until
-its design is finished. The capture scripts are not kept in the repository; the method is below.
+is visible in them, and add a still when a new screen is finished. The capture scripts are not kept in
+the repository; the method is below.
 
 ### Artwork
 
@@ -349,16 +349,33 @@ Marzipan Grand Loop, and The Icebound Stacks. Before adding one, search for exis
      English, hide the “recently added” label, give games that are not installed the play time icon,
      and set the clock to 12:00 so the loop does not jump. Write only when the value differs, or the
      observer triggers itself forever.
-5. The menus are separate targets. Translate their labels there and rename paired Bluetooth devices.
+   - Labels: hide “recently added” (`.lQZUTlSqfik-`) and the small title in game details (`.nottVSCFmRA-`).
+5. The menus are separate targets. Translate their labels there and hide the paired Bluetooth devices.
    Do not open the notifications or friends tabs of Quick Access.
+6. Run this from Home: the game IDs come from the carousel. The game whose details are opened must be installed.
 
 ### Recording
 
-- Move with `Input.dispatchKeyEvent`: arrow keys, **Enter** to open details, and **Escape** to go back.
-  Never press **Enter** in game details, because it launches the game. The route is covers 1 → 4,
-  back to 3, its details, the volume bar, back to Home, and cover 1, so the loop closes. Visit each
-  cover once beforehand so its artwork is already decoded. Open a game that is installed on the Deck;
-  otherwise its details show Install instead of Play.
+- Record the composited screen on the Deck over SSH. CEF captures one target at a time, so they cannot
+  include the menus. This gives 1280 × 800 at the display’s frame rate, about 15 MB per second:
+
+  ```sh
+  XDG_RUNTIME_DIR=/run/user/1000 timeout -s INT 32 gst-launch-1.0 -e \
+    pipewiresrc target-object=gamescope do-timestamp=true \
+    ! queue max-size-buffers=0 max-size-bytes=0 max-size-time=0 \
+    ! videoconvert ! jpegenc quality=95 ! matroskamux ! filesink location=/tmp/demo.mkv
+  ```
+
+- Move with `Input.dispatchKeyEvent`, sent to the target that has the focus: arrow keys, **Enter** to open
+  details, and **Escape** to go back. Send the key release without waiting for a reply, or network delay
+  repeats the key. Never press **Enter** in game details, because it launches the game, or in Quick Access,
+  because it changes settings. Visit each cover once beforehand so its artwork is already decoded.
+- The route is covers 1 → 4, the Steam menu, the fourth game’s details, the volume bar, back to Home, Quick
+  Access, and back to cover 1, so the loop closes.
+- **Menus:** open them from the `SharedJSContext` target with `OpenSideMenu(1)` for the Steam menu or
+  `OpenQuickAccessMenu(4)` for Quick Settings, and close them with `CloseSideMenus()`, on
+  `SteamUIStore.WindowStore.GamepadUIMainWindowInstance.MenuStore`. Quick Access remembers its focus, so
+  place it on the first slider before recording.
 - **Volume bar:** simulated volume keys do not reach Steam through CEF. Change the real volume over SSH
   in 5% steps about 160 ms apart; Steam shows the bar for each change and hides it about a second after
   the last one. Note the volume first and restore it afterward.
@@ -367,24 +384,17 @@ Marzipan Grand Loop, and The Icebound Stacks. Before adding one, search for exis
   XDG_RUNTIME_DIR=/run/user/1000 wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.35
   ```
 
-- Set `Emulation.setDefaultBackgroundColorOverride` to opaque black while capturing. CEF captures are
-  transparent and look washed out otherwise. Clear it afterward.
-- **Animation:** `Page.startScreencast` as JPEG, quality 88, at most 960 px wide, acknowledging every
-  frame. Larger frames lowered the frame rate. Use the frame timestamps as durations and encode an
-  animated WebP with Pillow (960 × 600, quality 70). GIF showed clear banding and was larger.
-- **Home and details:** `Page.captureScreenshot` as PNG, composited over black and cropped to
-  1280 × 800. This method ignores the Home background mask, so the artwork looks brighter than on
-  screen. Use the compositor capture below when brightness matters.
-- **Menus:** open them from the `SharedJSContext` target with `OpenSideMenu(1)` for the Steam menu or
-  `OpenQuickAccessMenu(4)` for Quick Settings, on
-  `SteamUIStore.WindowStore.GamepadUIMainWindowInstance.MenuStore`. Capture the composited screen over SSH:
+- **Animation:** extract 25 frames per second at 960 × 600 with the Deck’s `ffmpeg`. The recording uses
+  limited-range color marked as full, so expand it (luma 16–235, chroma 16–240) or white looks gray. Merge
+  nearly identical frames and encode an animated WebP with Pillow at quality 50, about 4 MB for 22 seconds.
+- **Stills:** capture the composited screen over SSH and save it at 1280 × 800:
 
   ```sh
   XDG_RUNTIME_DIR=/run/user/1000 GAMESCOPE_WAYLAND_DISPLAY=gamescope-0 \
     gamescopectl screenshot /tmp/demo.png
   ```
 
-  The file appears shortly after the command returns. Copy it and delete it from the Deck.
+  The file is written after the command returns; wait until it is complete. Copy it and delete it from the Deck.
 
 These class names, URLs, and internal Steam functions can change with a client update. Check them first.
 

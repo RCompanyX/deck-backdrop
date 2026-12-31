@@ -4,17 +4,17 @@ Deck Backdrop is my personal take on the Steam Deck interface. I made it around 
 
 This is an unofficial theme for Steam Deck, not affiliated with or endorsed by Valve.
 
-![Moving between covers on Home, opening a game's details, changing the volume, and going back](docs/demo.webp)
+![Moving between covers on Home, opening the Steam menu, a game's details, the volume bar, and Quick Access, and going back](docs/demo.webp)
 
 | Home | Game details |
 | --- | --- |
 | ![Home with the covers at the bottom and the selected game's artwork behind them](docs/home.webp) | ![Game details with full-screen artwork and the action row at the bottom](docs/game-details.webp) |
 
-| Steam menu |
-| --- |
-| ![Steam menu with a dark panel and the focused item in white](docs/steam-menu.webp) |
+| Steam menu | Quick Access |
+| --- | --- |
+| ![Steam menu with a translucent dark panel and the focused item in white](docs/steam-menu.webp) | ![Quick Access with the same translucent panel and the focused slider in white](docs/quick-access.webp) |
 
-Recorded on a Steam Deck with some top bar elements and the footer hidden. The games are fictional: their artwork is AI-generated, and the titles and play times are placeholders.
+Recorded on a Steam Deck with some top bar elements, the footer, and the paired Bluetooth devices hidden. The games are fictional: their artwork is AI-generated, and the titles and play times are placeholders.
 
 ## Features
 
