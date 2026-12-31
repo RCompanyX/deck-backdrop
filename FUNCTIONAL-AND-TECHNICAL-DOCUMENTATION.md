@@ -304,3 +304,83 @@ reveal of the existing volume popup verified the saved fill color and temporary
 samples at 0%, 25%, 50%, and 100%; the output-device label was absent. Full runs
 after applying the named profiles in CSS Loader, real launches, physical volume
 buttons, external display and physical input remain pending.
+
+## README demo
+
+The README shows `docs/demo.webp` (animation) and one still per screen. They are recordings of the
+real theme on a Deck, with fictional games swapped in through CEF. Record them again when a change
+is visible in them, and add a still when a new screen is finished. Quick Access is left out until
+its design is finished. The capture scripts are not kept in the repository; the method is below.
+
+### Artwork
+
+Never record real artwork, even briefly: a published frame stays in the Git history. Use original
+images without text, logos, or recognizable characters, and check that the image generator’s terms
+allow publishing them. Keep the source images outside the repository.
+
+| Image | Count | Size | Notes |
+| --- | --- | --- | --- |
+| Wide cover | Game 1 | 860 × 402 | Subject on the left, title on the right. |
+| Narrow cover | Games 2–7 | 600 × 900 | Keep a calm area for the title. |
+| Background | Games 1–4 | 1920 × 1080 | Subject in the upper right; the covers and actions hide the bottom. |
+| Logo | Each game whose details are opened | About 900 × 280 | Transparent PNG with the title. |
+
+Add the titles afterward instead of generating them as part of the image. Current titles: The Keeper
+Above the Clouds, Cinder and Satchel, Sprocket in the Ferns, Amethyst Perigee, The Ochre Regatta,
+Marzipan Grand Loop, and The Icebound Stacks. Before adding one, search for existing games with that name.
+
+### Preparation
+
+1. Install the version to show, reload CSS Loader, and unlock the Deck on Home with no game running
+   and CEF debugging enabled. Do not touch it while recording.
+2. Load each image separately in the Big Picture target as a `Blob` and use its object URL. In one
+   attempt, putting every image in one stylesheet as data URLs was followed by a Steam UI restart.
+3. Inject a stylesheet that blanks every image except `steaminputglyphs` with `content: url(…) !important`,
+   then give each marked image its replacement. Anything not recognized stays blank instead of
+   showing real artwork. Hide avatars as well.
+4. Mark images and replace text from a `MutationObserver`, because Steam renders them again as focus moves:
+   - Covers: use the cell’s `aria-posinset`. Repeat the narrow covers from the eighth cell on.
+   - Backgrounds and logos: match the app ID in the image URL to the cell’s `data-id`.
+   - Text: replace titles, hidden accessible labels, play time, last session, and the main button in
+     English, and set the clock to 12:00 so the loop does not jump. Write only when the value differs, or the
+     observer triggers itself forever.
+5. The menus are separate targets. Translate their labels there and rename paired Bluetooth devices.
+   Do not open the notifications or friends tabs of Quick Access.
+
+### Recording
+
+- Move with `Input.dispatchKeyEvent`: arrow keys, **Enter** to open details, and **Escape** to go back.
+  Never press **Enter** in game details, because it launches the game. The route is covers 1 → 4,
+  back to 2, its details, back to Home, and cover 1, so the loop closes. Visit each cover once
+  beforehand so its artwork is already decoded.
+- Set `Emulation.setDefaultBackgroundColorOverride` to opaque black while capturing. CEF captures are
+  transparent and look washed out otherwise. Clear it afterward.
+- **Animation:** `Page.startScreencast` as JPEG, quality 88, at most 960 px wide, acknowledging every
+  frame. Larger frames lowered the frame rate. Use the frame timestamps as durations and encode an
+  animated WebP with Pillow (960 × 600, quality 70). GIF showed clear banding and was larger.
+- **Home and details:** `Page.captureScreenshot` as PNG, composited over black and cropped to
+  1280 × 800. This method ignores the Home background mask, so the artwork looks brighter than on
+  screen. Use the compositor capture below when brightness matters.
+- **Menus:** open them from the `SharedJSContext` target with `OpenSideMenu(1)` for the Steam menu or
+  `OpenQuickAccessMenu(4)` for Quick Settings, on
+  `SteamUIStore.WindowStore.GamepadUIMainWindowInstance.MenuStore`. Capture the composited screen over SSH:
+
+  ```sh
+  XDG_RUNTIME_DIR=/run/user/1000 GAMESCOPE_WAYLAND_DISPLAY=gamescope-0 \
+    gamescopectl screenshot /tmp/demo.png
+  ```
+
+  The file appears shortly after the command returns. Copy it and delete it from the Deck.
+
+These class names, URLs, and internal Steam functions can change with a client update. Check them first.
+
+### Before publishing
+
+1. Review every frame of the animation in a contact sheet, and each still at full size. Look for real
+   artwork, titles, account data, friends, and device names.
+2. Save the stills as WebP, quality 90, in `docs/`. Update the README images, alternative text, and the
+   note about fictional games, AI-generated artwork, and hidden interface elements.
+3. Restore Steam by running `SteamClient.Browser.RestartJSContext()` in `SharedJSContext`. This restarts
+   the interface and asks for the PIN if one is set. Confirm that nothing injected remains, then
+   delete the temporary captures.
+4. Leave `docs/` out of the release archive: `git archive … -- . ':(exclude)docs'`.
