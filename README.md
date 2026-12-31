@@ -4,7 +4,7 @@ Deck Backdrop is my personal take on the Steam Deck interface. I made it around 
 
 This is an unofficial theme for Steam Deck, not affiliated with or endorsed by Valve.
 
-![Moving between covers on Home, opening a game's details, and going back](docs/demo.webp)
+![Moving between covers on Home, opening a game's details, changing the volume, and going back](docs/demo.webp)
 
 | Home | Game details |
 | --- | --- |

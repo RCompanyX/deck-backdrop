@@ -342,7 +342,8 @@ Marzipan Grand Loop, and The Icebound Stacks. Before adding one, search for exis
    - Covers: use the cell’s `aria-posinset`. Repeat the narrow covers from the eighth cell on.
    - Backgrounds and logos: match the app ID in the image URL to the cell’s `data-id`.
    - Text: replace titles, hidden accessible labels, play time, last session, and the main button in
-     English, and set the clock to 12:00 so the loop does not jump. Write only when the value differs, or the
+     English, hide the “recently added” label, give games that are not installed the play time icon,
+     and set the clock to 12:00 so the loop does not jump. Write only when the value differs, or the
      observer triggers itself forever.
 5. The menus are separate targets. Translate their labels there and rename paired Bluetooth devices.
    Do not open the notifications or friends tabs of Quick Access.
@@ -351,8 +352,17 @@ Marzipan Grand Loop, and The Icebound Stacks. Before adding one, search for exis
 
 - Move with `Input.dispatchKeyEvent`: arrow keys, **Enter** to open details, and **Escape** to go back.
   Never press **Enter** in game details, because it launches the game. The route is covers 1 → 4,
-  back to 2, its details, back to Home, and cover 1, so the loop closes. Visit each cover once
-  beforehand so its artwork is already decoded.
+  back to 3, its details, the volume bar, back to Home, and cover 1, so the loop closes. Visit each
+  cover once beforehand so its artwork is already decoded. Open a game that is installed on the Deck;
+  otherwise its details show Install instead of Play.
+- **Volume bar:** simulated volume keys do not reach Steam through CEF. Change the real volume over SSH
+  in 5% steps about 160 ms apart; Steam shows the bar for each change and hides it about a second after
+  the last one. Note the volume first and restore it afterward.
+
+  ```sh
+  XDG_RUNTIME_DIR=/run/user/1000 wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.35
+  ```
+
 - Set `Emulation.setDefaultBackgroundColorOverride` to opaque black while capturing. CEF captures are
   transparent and look washed out otherwise. Clear it afterward.
 - **Animation:** `Page.startScreencast` as JPEG, quality 88, at most 960 px wide, acknowledging every
