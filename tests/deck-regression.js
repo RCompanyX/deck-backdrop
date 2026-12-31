@@ -327,6 +327,11 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
             if (!native) {
                 check("home/carousel-position", style(carouselElement, "position"), "static");
                 check("home/carousel-margin", style(carouselElement, "margin-bottom"), footerHidden ? "-84px" : "-42px");
+                // A value that changes with focus crashes Chromium 126 when Home leaves from the Steam menu.
+                const titles = [...document.querySelectorAll(`${carousel} .mD402PM9LNI-`)];
+                if (requireElement("home/title-clamp-constant", titles.length, true)) {
+                    check("home/title-clamp-constant", titles.every((title) => style(title, "-webkit-line-clamp") === "2"), true);
+                }
                 // Steam scrolls to 40px above the panel box; that must equal the last scroll position.
                 const panel = find(".DaA-L7ruhkI- > .tnXUD5b4-eI-");
                 if (requireElement("home/panel-scroll-end", panel)) {

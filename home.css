@@ -188,6 +188,14 @@
     }
 }
 
+/*
+ * Set this with or without focus: Chromium 126 crashes if the discrete transition below starts from its
+ * initial value, as when the Steam menu returns focus to a cover while Home is leaving.
+ */
+.Q6pMVWlnU08- .mD402PM9LNI- {
+    -webkit-line-clamp: 2;
+}
+
 .Q6pMVWlnU08- .UkS643S252c-:focus-within .mD402PM9LNI- {
     box-sizing: border-box;
     color: white;
@@ -202,7 +210,6 @@
     overflow: hidden;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
     visibility: visible;
 }
 
