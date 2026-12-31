@@ -141,7 +141,7 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
             temporary(footerFile, () => {
                 check("footer/hidden", style(element, "display"), "none");
                 if (scene.startsWith("home")) computed("footer/carousel", carousel, "margin-bottom", "-84px");
-                if (scene.startsWith("details")) computed("footer/actions", actions, "padding-bottom", "16px");
+                if (scene.startsWith("details")) computed("footer/actions", actions, "padding-bottom", "10px");
                 if (scene.startsWith("steam")) computed("footer/menu", steamMenu, "margin-bottom", "0px");
                 if (scene === "steam-running") {
                     computed("footer/running-panel", runningPanel, "--gamepadui-current-footer-height", "0px");
@@ -450,7 +450,8 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
                 computed("details/artwork-height", `${hero} .i9KcRmbfbvg-`, "height", `${innerHeight}px`);
                 computed("details/artwork-opacity", `${hero} .rzNYjeGJ-u8-`, "opacity", "1");
                 computed("details/lower-panel-snap", `${details} .FxbXgQP6ze4-`, "scroll-snap-align", "start");
-                check("details/action-padding", style(action, "padding-bottom"), footerHidden ? "16px" : "58px");
+                check("details/action-padding", style(action, "padding"), footerHidden ? "10px" : "10px 10px 52px");
+                check("details/action-bottom", rounded(rect(action).bottom), innerHeight, 1);
                 if (profile !== "current") check("details/action-transparency", style(action, "background-color"),
                     opacityColor(profileOption("Details: action row transparency", "40 %")));
                 const gameLogo = find(`${hero} .qmSsmzf9b4E-`);

@@ -4,7 +4,7 @@
 }
 
 .BasicUI .aqfOaplliDM- {
-    --steam-deck-theme-details-action-height: 80px;
+    --steam-deck-theme-details-action-height: 68px;
     --steam-deck-theme-details-action-overlap: calc(var(--steam-deck-theme-details-action-height) + var(--steam-deck-theme-details-footer-height, 42px));
 }
 
@@ -80,8 +80,8 @@
 
 .BasicUI .aqfOaplliDM- > .tDK2Pg6-zpk- .XzQVNZx-stM- {
     background-color: rgb(0 0 0 / var(--steam-deck-theme-details-action-opacity, 20%));
-    /* Keep Steam's 16 px padding and leave room for the overlapping footer. */
-    padding-bottom: calc(16px + var(--steam-deck-theme-details-footer-height, 42px));
+    /* Match the top bar's side insets on every edge and leave room for the overlapping footer. */
+    padding: 10px 10px calc(10px + var(--steam-deck-theme-details-footer-height, 42px));
 }
 
 /* When a notice or tab takes focus, the lower view starts below the actions. */
