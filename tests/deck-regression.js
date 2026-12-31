@@ -467,6 +467,13 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
                 } else {
                     report("N/A", "details/logo-gap", "Native game logo unavailable.");
                 }
+                const textTitle = find(`${hero} .jwmOqyEZJ3c-`);
+                if (textTitle && visible(textTitle)) {
+                    check("details/text-title-position", rounded(rect(action).top - rect(textTitle).bottom), 0, 1);
+                    check("details/text-title-padding", style(textTitle, "padding"), "0px 10px 16px");
+                } else {
+                    report("N/A", "details/text-title-position", "Steam shows the title as text only without a logo.");
+                }
             }
         }
         if (diagnose) temporary("game-details.css", () => {

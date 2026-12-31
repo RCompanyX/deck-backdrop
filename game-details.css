@@ -31,6 +31,12 @@
     max-height: min(120px, 22vh);
 }
 
+/* Without a logo, Steam writes the title at the bottom of the artwork. Same gap as the logo, aligned with Play. */
+.BasicUI .aqfOaplliDM- > .tBc3IiNaaho- .jwmOqyEZJ3c- {
+    bottom: var(--steam-deck-theme-details-action-overlap);
+    padding: 0 10px 16px;
+}
+
 /*
  * The game details logo and actions return together when a launch is cancelled.
  * Steam closes the launch screen the same way when the game starts; only the Play button's class,
