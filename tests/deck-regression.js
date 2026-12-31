@@ -83,7 +83,7 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
     const steamMenu = ".vmUN9Pgmwks- > .cTzdmBsj0u8-:not(.sqoqMrIC9GY-)";
     const runningPanel = ".vmUN9Pgmwks- > ._5aJxP5wMWhs-";
     const preview = ".vmUN9Pgmwks- .UzTtefQAL4M-";
-    const quickContent = ".BasicUI.z-7owsLBLxU-.h7ZbQBsAv-E- .kJMfcnIo664-";
+    const quickContent = ".BasicUI.z-7owsLBLxU- .kJMfcnIo664-";
     const quickLast = ".BasicUI.z-7owsLBLxU-.h7ZbQBsAv-E- .n-PUfsImslU- > .cGtmpwuGgRg-:last-child";
     const quickContainer = ".BasicUI .vAH3wKorak0-";
     const quickRegular = `${quickContainer}:not(.zubxFHIEp78-, .-eJ3d4HHysw-)`;
@@ -644,6 +644,15 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
             }
             if (diagnose && box.matches(quickRegular)) temporary(footerFile, () =>
                 check("quick/container-edge", rounded(rect(box).bottom - innerHeight), 0, 2));
+            if (installed && hasFile("quick-access.css", "background")) {
+                if (box.matches(".nCn4C6x8X-Y-")) check("quick/tint", style(box, "content", "::before"), "none");
+                else {
+                    check("quick/tint", style(box, "background-color", "::before"), "rgba(0, 0, 0, 0.7)");
+                    check("quick/tint-height", Number.parseFloat(style(box, "height", "::before")), innerHeight, 1);
+                    check("quick/tint-top", rounded(rect(box).top + Number.parseFloat(style(box, "top", "::before"))), 0, 1);
+                    check("quick/top-bar", style(find(header), "background-color"), "rgba(0, 0, 0, 0)");
+                }
+            }
             if (!box.matches(quickRegular)) report("N/A", "quick/container-edge", "Steam's embedded or keyboard-open sizing is preserved.");
         }
     } else if (scene.startsWith("steam")) {
@@ -677,18 +686,28 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
     } else if (scene.startsWith("quick")) {
         const content = find(quickContent);
         if (requireElement("quick/content", visible(content) && content, true)) {
+            // Over a running game the popup includes Steam's own header and footer.
+            const overGame = !!content.closest(".h7ZbQBsAv-E-");
             if (installed) observe("quick/content-layout", `${rounded(rect(content).bottom)} CSS px from viewport top.`);
             if (installed) {
                 const minimal = profile === "current" ? hasFile("quick-access.css", "background")
                     : !native && profile !== "original";
                 fileState("quick/style", "quick-access.css", minimal, "background");
-                if (minimal) computed("quick/panel", ".QC-urYkMmYw-", "background-color", "rgb(1, 2, 2)");
+                if (minimal) computed("quick/panel", ".QC-urYkMmYw-", "background-color",
+                    overGame ? "rgb(1, 2, 2)" : "rgba(0, 0, 0, 0)");
+                const friends = find(".tab_Friends .friendlist", content);
+                if (minimal && visible(friends)) check("quick/friends-panel", style(friends, "background-image"), "none");
             }
-            if (installed && footerHidden && scene === "quick") {
+            if (installed && footerHidden && overGame && scene === "quick") {
                 check("quick/content-padding", style(content, "padding-bottom"), "0px");
                 computed("quick/last-section-margin", quickLast, "margin-block-end", "0px");
             }
-            checkFooter();
+            if (installed && overGame) for (const [, file] of headerFiles) {
+                const target = file !== "hide-home-search.css" && hasFile(file, "display") && find(sourceSelector(file));
+                if (target) check(`quick/header-${file.slice("hide-home-".length, -4)}`, style(target, "display"), "none");
+            }
+            if (overGame) checkFooter();
+            else report("N/A", "quick/footer", "The popup has no footer outside the game.");
         }
     } else if (requireElement("shared/screen", find(".BasicUI") && find(footer), true)) {
         checkFooter();

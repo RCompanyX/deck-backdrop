@@ -1,26 +1,72 @@
 /*
- * Quick Access: near-black panel, white focus, and white controls.
- * The panel is solid because content scrolls under the sticky title.
+ * Quick Access: the Steam menu's panel, white focus, and white controls.
+ * Big Picture paints the translucent panel below: this popup starts under the top bar, and splitting the tint
+ * between both leaves a seam while they move.
  */
 .QC-urYkMmYw- {
-    /* The Steam menu's tone over a running game: 70% black over #040608. */
-    --steam-deck-theme-quick-panel: #010202;
+    /* Over the game itself Steam does not dim or blur the picture: use the Steam menu's tone there, 70% black over #040608. */
+    --steam-deck-theme-quick-solid: #010202;
+    --steam-deck-theme-quick-panel: var(--steam-deck-theme-quick-solid);
     --steam-deck-theme-quick-ink: #0e141b;
     background: var(--steam-deck-theme-quick-panel);
 
     & .fWRX0yh9hj0-,
-    & .ldDpFgRYF7Q-,
     & .BIeyjH0P840- {
-        background-color: var(--steam-deck-theme-quick-panel);
+        background-color: var(--steam-deck-theme-quick-solid);
     }
 
     /* Steam fades scrolled content around the title with a shadow in the panel color. */
     & .ldDpFgRYF7Q- {
+        background-color: var(--steam-deck-theme-quick-panel);
         box-shadow: 0 0 7px 12px var(--steam-deck-theme-quick-panel);
     }
 
-    & .fWRX0yh9hj0-::before {
+    & .fWRX0yh9hj0-::before,
+    & .kJMfcnIo664-::before,
+    & .kJMfcnIo664-::after,
+    & .l4IWPS38dy4-::after {
         display: none;
+    }
+}
+
+/* Outside the game: a mask fades scrolled content, because nothing solid can hide it behind the title. */
+.nYSRqsISvko- .QC-urYkMmYw-:not(.h7ZbQBsAv-E-) {
+    --steam-deck-theme-quick-panel: transparent;
+
+    & .ldDpFgRYF7Q- + .n-PUfsImslU- {
+        mask-image: linear-gradient(transparent, #000 16px);
+    }
+
+    /* Decky's title sticks inside the scroller, so the mask follows the scroll below its 34 px. */
+    & .n-PUfsImslU- .ldDpFgRYF7Q- + div {
+        mask: linear-gradient(transparent, #000 16px) 0 0 / 100% 200% no-repeat;
+        animation: quick-access-title-fade linear both;
+        animation-timeline: view(block 34px 0px);
+        animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+}
+
+/*
+ * Steam applies this popup's alpha twice, which darkens translucent white once the panel is transparent.
+ * Use opaque grays for its separators (10% white) and buttons (15%), and for the controls below.
+ */
+@media not (prefers-contrast: more) {
+    .nYSRqsISvko- .QC-urYkMmYw-:not(.h7ZbQBsAv-E-) {
+        & .PZj-hOZa3Q8-,
+        & .kwxrGJQL5-4-.-EO4FT59VAE-::after {
+            background: #1a1a1a;
+        }
+
+        & .VCubv9Yx4Q0-.DialogButton:not(.gpfocus, :hover, .dxKJuO1hiLQ-) {
+            background: #262626;
+        }
+    }
+}
+
+/* The mask is twice as tall as the content, so -100% moves it down by the content's height. */
+@keyframes quick-access-title-fade {
+    to {
+        mask-position: 0 -100%;
     }
 }
 
@@ -28,7 +74,7 @@
 .QC-urYkMmYw- .TjZx2D7-FNc-:not(.gmqvVUzQ-RM-) {
     position: relative;
     animation: none;
-    color: rgb(255 255 255 / 70%);
+    color: #b3b3b3;
 
     &.B6ml0O2d8aA- {
         background: transparent;
@@ -56,11 +102,11 @@
 .QC-urYkMmYw- {
     & .SliderTrack {
         --left-track-color: #fff;
-        background-color: rgb(255 255 255 / 28%);
+        background-color: #474747;
     }
 
     & .mF7P-GaWW84- {
-        background: rgb(255 255 255 / 28%);
+        background: #474747;
 
         &::before {
             background: #fff;
@@ -72,7 +118,13 @@
     }
 }
 
-/* Focused rows. Rows with their own button keep Steam's gray, because the focused button is white. */
+/* Rows with their own button: the focused button is already white. */
+.QC-urYkMmYw- .kwxrGJQL5-4-.ypXE1Kh2LZY-:is(.gpfocus, .gpfocuswithin):has(button, .DialogButton, .DialogDropDown) {
+    animation: none;
+    background: #1a1a1a;
+}
+
+/* Other focused rows. */
 .QC-urYkMmYw- .kwxrGJQL5-4-.ypXE1Kh2LZY-:is(.gpfocus, .gpfocuswithin):not(:has(button, .DialogButton, .DialogDropDown)) {
     /* Steam paints focus with an animation, which would override the background. */
     animation: none;
@@ -111,6 +163,120 @@
 
     /* Steam's gray halo around the focused switch. */
     & .afIqIzaVohw-::after {
+        display: none;
+    }
+}
+
+/*
+ * Friends: Steam embeds its friends list, which brings its own blue panel, colors, and focus.
+ * The id outranks Steam's long selectors.
+ */
+#QuickAccess-Menu .tab_Friends {
+    /* Steam lifts the list, which left its title above the other tabs' titles. */
+    margin-top: 0;
+}
+
+#QuickAccess-Menu .friendlist {
+    background: none;
+
+    & .TabPanelHeader :is(.NewChatGroupButton, .AddFriendButton, .FriendsInvitesButton) {
+        background: #262626;
+        color: #fff;
+
+        &.gpfocus {
+            background: #fff;
+            color: var(--steam-deck-theme-quick-ink);
+        }
+    }
+
+    & .FriendsListTab {
+        color: #808080;
+
+        &.Active {
+            color: #fff;
+        }
+
+        &.gpfocus {
+            background: #fff;
+            color: var(--steam-deck-theme-quick-ink);
+        }
+    }
+
+    & .friendGroup {
+        border-top-color: #1a1a1a;
+    }
+
+    /* The avatar's bar and the status text still tell each state apart. */
+    & :is(.friend, .favoriteElement, .ChatRoomListGroupItem, .groupName, .SortByRecent, .BackToFriendsListButton):is(.gpfocus, .gpfocuswithin) {
+        animation: none;
+        background: #fff;
+
+        &,
+        & * {
+            color: var(--steam-deck-theme-quick-ink);
+            text-shadow: none;
+        }
+
+        & .SVGIcon_SortBy {
+            stroke: currentColor;
+        }
+    }
+}
+
+/*
+ * Big Picture: one full-height tint for the panel, below the top bar's icons.
+ * Over the game itself Steam marks the container and the popup includes its own top bar.
+ */
+.vqj2C0UU6TI- > ._85W1mzCisHc- > .vAH3wKorak0-:not(.nCn4C6x8X-Y-)::before {
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--basicui-header-height));
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgb(0 0 0 / 70%);
+    pointer-events: none;
+    /* Same distance, duration, and easing as Steam's panel. */
+    transform: translateX(348px);
+    transition: transform 250ms cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+/* Expanded friends and chat. */
+.vqj2C0UU6TI- > ._85W1mzCisHc- > .vAH3wKorak0-.Zvt57afU2Ro-:not(.nCn4C6x8X-Y-)::before {
+    transform: translateX(854px);
+}
+
+.vqj2C0UU6TI- > ._85W1mzCisHc-.qvzarh029jY- > .vAH3wKorak0-:not(.nCn4C6x8X-Y-)::before {
+    transform: none;
+}
+
+/*
+ * Steam keeps this container at display: none while closed, so opening needs a starting point.
+ * Keep these at-rules at the top level: Chromium 126 ignores them when nested in a pseudo-element.
+ */
+@starting-style {
+    .vqj2C0UU6TI- > ._85W1mzCisHc-.qvzarh029jY- > .vAH3wKorak0-:not(.nCn4C6x8X-Y-)::before {
+        transform: translateX(348px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vqj2C0UU6TI- > ._85W1mzCisHc- > .vAH3wKorak0-:not(.nCn4C6x8X-Y-)::before {
+        transition-timing-function: step-start;
+    }
+}
+
+/* Steam makes the top bar opaque over a running game. Restore it after the closing animation. */
+.vqj2C0UU6TI- > .Atj4xeM5i3U- > .FlexGrowUniversalSearch {
+    transition: background-color 0s 300ms;
+}
+
+.vqj2C0UU6TI-:has(> ._85W1mzCisHc-.qvzarh029jY- > .vAH3wKorak0-:not(.nCn4C6x8X-Y-)) > .Atj4xeM5i3U- > .FlexGrowUniversalSearch {
+    background-color: transparent;
+    backdrop-filter: none;
+    transition: none;
+
+    &::before {
         display: none;
     }
 }

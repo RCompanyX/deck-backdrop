@@ -123,7 +123,9 @@ def manifest_checks(manifest, css):
     patch_targets = {
         "hide-footer.css": known_targets,
         "steam-menu.css": {"bigpicture", "MainMenu.*"},
-        "quick-access.css": {"QuickAccess.*"},
+        "quick-access.css": {"bigpicture", "QuickAccess.*"},
+        **{f"hide-home-{name}.css": {"bigpicture", "QuickAccess.*"}
+           for name in ("battery", "clock", "network", "notification-bell", "profile", "recent-chats", "voice-chat")},
     }
 
     def valid_targets(targets):

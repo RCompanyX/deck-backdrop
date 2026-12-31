@@ -85,37 +85,37 @@
     "Top bar: hide notification bell": {
       "type": "checkbox",
       "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-notification-bell.css": ["bigpicture"]}}
+      "values": {"No": {}, "Yes": {"hide-home-notification-bell.css": ["bigpicture", "QuickAccess.*"]}}
     },
     "Top bar: hide network icon": {
       "type": "checkbox",
       "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-network.css": ["bigpicture"]}}
+      "values": {"No": {}, "Yes": {"hide-home-network.css": ["bigpicture", "QuickAccess.*"]}}
     },
     "Top bar: hide recent chats": {
       "type": "checkbox",
       "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-recent-chats.css": ["bigpicture"]}}
+      "values": {"No": {}, "Yes": {"hide-home-recent-chats.css": ["bigpicture", "QuickAccess.*"]}}
     },
     "Top bar: hide battery indicator": {
       "type": "checkbox",
       "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-battery.css": ["bigpicture"]}}
+      "values": {"No": {}, "Yes": {"hide-home-battery.css": ["bigpicture", "QuickAccess.*"]}}
     },
     "Top bar: hide clock": {
       "type": "checkbox",
       "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-clock.css": ["bigpicture"]}}
+      "values": {"No": {}, "Yes": {"hide-home-clock.css": ["bigpicture", "QuickAccess.*"]}}
     },
     "Top bar: hide active voice chat": {
       "type": "checkbox",
       "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-voice-chat.css": ["bigpicture"]}}
+      "values": {"No": {}, "Yes": {"hide-home-voice-chat.css": ["bigpicture", "QuickAccess.*"]}}
     },
     "Top bar: hide account avatar": {
       "type": "checkbox",
       "default": "No",
-      "values": {"No": {}, "Yes": {"hide-home-profile.css": ["bigpicture"]}}
+      "values": {"No": {}, "Yes": {"hide-home-profile.css": ["bigpicture", "QuickAccess.*"]}}
     },
     "Steam menu: style": {
       "type": "dropdown",
@@ -125,7 +125,7 @@
     "Quick Access: style": {
       "type": "dropdown",
       "default": "Minimal",
-      "values": {"Original": {}, "Minimal": {"quick-access.css": ["QuickAccess.*"]}}
+      "values": {"Original": {}, "Minimal": {"quick-access.css": ["bigpicture", "QuickAccess.*"]}}
     },
     "General: hide bottom bar": {
       "type": "checkbox",
