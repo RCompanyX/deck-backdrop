@@ -44,6 +44,11 @@
       "default": "Covers",
       "values": {"Original": {}, "Covers": {"home-library-background.css": ["bigpicture"]}}
     },
+    "Details: hide top bar": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {"No": {}, "Yes": {"hide-details-top-bar.css": ["bigpicture"]}}
+    },
     "Details: action row transparency": {
       "type": "slider",
       "default": "80 %",

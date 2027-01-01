@@ -1,0 +1,30 @@
+/*
+ * Hide the shared top bar in game details and bring it back on the way out, in step with Steam's own
+ * screen transition: 200 ms to leave, then 600 ms to enter. Opacity keeps the controls focusable.
+ */
+.BasicUI > .vqj2C0UU6TI- > .Atj4xeM5i3U- > .FlexGrowUniversalSearch {
+    /* The launch and cancel animations would show the hidden bar. */
+    animation: none !important;
+
+    @media (prefers-reduced-motion: no-preference) {
+        /* Keep the background delay from the Steam menu and Quick Access styles. */
+        transition: background-color 0s 300ms,
+            opacity 600ms cubic-bezier(0, 0, 0.1, 1) 200ms,
+            translate 600ms cubic-bezier(0, 0, 0.1, 1) 200ms;
+    }
+}
+
+/* Steam marks the exiting screen with BS2rS1FpgMA- and keeps it mounted until it has faded out. */
+.BasicUI > .vqj2C0UU6TI- > .Atj4xeM5i3U-:has(._68t1BxZvEks-:not(.BS2rS1FpgMA-) .aqfOaplliDM-) > .FlexGrowUniversalSearch {
+    @media (prefers-reduced-motion: no-preference) {
+        transition: background-color 0s 300ms,
+            opacity 200ms cubic-bezier(0.6, 0, 1, 1),
+            translate 200ms cubic-bezier(0.6, 0, 1, 1);
+    }
+
+    /* Show the bar while it has focus, so the controller never lands on something invisible. */
+    &:not(.gpfocuswithin, :focus-within) {
+        opacity: 0;
+        translate: 0 -100%;
+    }
+}

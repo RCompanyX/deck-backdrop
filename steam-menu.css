@@ -184,7 +184,7 @@
 .vqj2C0UU6TI-:has(> ._85W1mzCisHc-.qvzarh029jY- > .mV0XPo884B8-) > .Atj4xeM5i3U- > .FlexGrowUniversalSearch {
     background-color: transparent;
     backdrop-filter: none;
-    transition: none;
+    transition-delay: 0s;
 
     &::before {
         display: none;

@@ -476,6 +476,15 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
                 }
             }
         }
+        const bar = find(header);
+        if (installed && requireElement("details/top-bar", bar)) {
+            const active = hasFile("hide-details-top-bar.css", "animation");
+            if (profile !== "current") check("details/top-bar-stylesheet", active,
+                !native && patches["Details: hide top bar"].default === "Yes");
+            const shown = !active || headerHasFocus(bar);
+            check("details/top-bar-opacity", style(bar, "opacity"), shown ? "1" : "0");
+            if (!shown) check("details/top-bar-offscreen", rect(bar).bottom <= 0, true);
+        }
         if (diagnose) temporary("game-details.css", () => {
             const property = "--steam-deck-theme-details-action-opacity";
             for (const [label, values] of Object.entries(patches["Details: action row transparency"].values)) {

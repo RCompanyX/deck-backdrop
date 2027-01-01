@@ -19,7 +19,7 @@ Recorded on a Steam Deck with some top bar elements, the footer, and the paired 
 ## Features
 
 - A customized Home screen and game details view.
-- Options to hide elements in the top bar and footer.
+- Options to hide elements in the top bar and footer, and the whole top bar in game details.
 - Settings for background position, action row transparency, and main button colors.
 - CSS Loader support.
 
