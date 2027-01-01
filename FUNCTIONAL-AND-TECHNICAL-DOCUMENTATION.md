@@ -379,7 +379,10 @@ Marzipan Grand Loop, and The Icebound Stacks. Before adding one, search for exis
   repeats the key. Never press **Enter** in game details, because it launches the game, or in Quick Access,
   because it changes settings. Visit each cover once beforehand so its artwork is already decoded.
 - The route is covers 1 → 4, the Steam menu, the fourth game’s details, the volume bar, back to Home, Quick
-  Access, and back to cover 1, so the loop closes.
+  Access, and back to cover 1, so the loop closes. Pause after opening details and after going back, so the
+  top bar can be seen leaving and returning.
+- **Loop:** Steam zooms each background slowly for 25 seconds and keeps the zoom going while the image stays
+  mounted. Start recording on cover 3, move to cover 1, and cut both ends at the same delay after reaching it.
 - **Menus:** open them from the `SharedJSContext` target with `OpenSideMenu(1)` for the Steam menu or
   `OpenQuickAccessMenu(4)` for Quick Settings, and close them with `CloseSideMenus()`, on
   `SteamUIStore.WindowStore.GamepadUIMainWindowInstance.MenuStore`. Quick Access remembers its focus, so
@@ -393,8 +396,9 @@ Marzipan Grand Loop, and The Icebound Stacks. Before adding one, search for exis
   ```
 
 - **Animation:** extract 25 frames per second at 960 × 600 with the Deck’s `ffmpeg`. The recording uses
-  limited-range color marked as full, so expand it (luma 16–235, chroma 16–240) or white looks gray. Merge
-  nearly identical frames and encode an animated WebP with Pillow at quality 50, about 4 MB for 22 seconds.
+  limited-range color marked as full, so expand it (luma 16–235, chroma 16–240) or white looks gray. Use
+  `lutyuv` for this, because `scale=in_range=tv` has no effect on these JPEG frames. Merge
+  nearly identical frames and encode an animated WebP with Pillow at quality 50, about 4 MB for 23 seconds.
 - **Stills:** capture the composited screen over SSH and save it at 1280 × 800:
 
   ```sh
