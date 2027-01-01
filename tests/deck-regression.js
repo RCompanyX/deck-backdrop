@@ -564,6 +564,13 @@ async (scene, manifest, css, profile, mode, wait, variant) => {
                 const logoSlot = logo.closest(".b7oLKTf-hV0-");
                 const animatedState = popup.matches(".Nf1ohuuwR24-, ._2bpM-6XIRhY-, ._1lC2qAMndoI-");
                 if (reduced || animatedState) check("launch/logo-animation", style(logoSlot, "animation-name"), reduced ? "none" : "details-launch-logo");
+                const gameLogo = find(`${hero} .hNHwGI-JZlg-`);
+                const action = find(actions);
+                if (gameLogo && action && (reduced || animatedState)) {
+                    const motion = element => ["animation-name", "animation-duration", "animation-timing-function", "animation-direction", "visibility"]
+                        .map(property => style(element, property)).join(" ");
+                    check("launch/game-logo-animation", motion(gameLogo), motion(action));
+                }
             } else {
                 if (skip) check("launch/shader-action-visible", visible(skip), true);
                 if (art) check("launch/native-artwork", style(art, "backdrop-filter", "::after") !== "blur(3px)", true);

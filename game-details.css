@@ -124,24 +124,34 @@
 
     > .vqj2C0UU6TI- > ._7byyHZsSfW4-,
     > .vqj2C0UU6TI- > .Atj4xeM5i3U- > .FlexGrowUniversalSearch,
-    .aqfOaplliDM- > .tBc3IiNaaho- .hNHwGI-JZlg-.Y8NCjbBXuK4-,
+    .aqfOaplliDM- > .tBc3IiNaaho- .hNHwGI-JZlg-,
     .aqfOaplliDM- > .tDK2Pg6-zpk- .XzQVNZx-stM- {
         visibility: hidden;
     }
 
     @media (prefers-reduced-motion: no-preference) {
+        /* Reversed, this curve mirrors the centered logo's: one fades out as fast as the other fades in. */
         &:has(.TMbLxXO0hoY-:is(.Nf1ohuuwR24-, ._2bpM-6XIRhY-, ._1lC2qAMndoI-))
             > .vqj2C0UU6TI- > .Atj4xeM5i3U- > .FlexGrowUniversalSearch {
             visibility: visible;
-            animation: details-top-bar-return var(--steam-deck-theme-details-motion-duration) cubic-bezier(0, 0, 0.1, 1) reverse both;
+            animation: details-top-bar-return var(--steam-deck-theme-details-motion-duration) cubic-bezier(0.9, 0, 1, 1) reverse both;
         }
 
         &:has(.TMbLxXO0hoY-:is(.Nf1ohuuwR24-, ._2bpM-6XIRhY-, ._1lC2qAMndoI-))
-            .aqfOaplliDM- > .tDK2Pg6-zpk- .XzQVNZx-stM- {
-            /* The top bar travels 100 px to clear its 40 px height. */
-            --steam-deck-theme-details-action-offset: calc(2.5 * var(--steam-deck-theme-details-action-overlap));
-            visibility: visible;
-            animation: details-return var(--steam-deck-theme-details-motion-duration) cubic-bezier(0, 0, 0.1, 1) reverse both;
+            .aqfOaplliDM- {
+            > .tBc3IiNaaho- .hNHwGI-JZlg-,
+            > .tDK2Pg6-zpk- .XzQVNZx-stM- {
+                /* The top bar travels 100 px to clear its 40 px height. */
+                --steam-deck-theme-details-action-offset: calc(2.5 * var(--steam-deck-theme-details-action-overlap));
+                visibility: visible;
+                animation: details-return var(--steam-deck-theme-details-motion-duration) cubic-bezier(0.9, 0, 1, 1) reverse both;
+            }
+
+            /* Steam's faster exit transition would override the animation. */
+            > .tBc3IiNaaho- .hNHwGI-JZlg- {
+                transform: none;
+                transition: none;
+            }
         }
     }
 
